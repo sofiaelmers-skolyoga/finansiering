@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skolyoga – Finansieringsöversikt 2026–2027</title>
+  <meta name="description" content="Samlad översikt över 59 finansieringskällor (samtliga 21 regioner, statsbidrag, större stiftelser och 15 kommuner inkl. IOP) för Skolyoga 2026–2027." />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a5f;
+      --primary-hover: #162c49;
+      --primary-fg: #ffffff;
+      --link: #1d4ed8;
+      --open-bg: #dcfce7;
+      --open-fg: #166534;
+      --open-bd: #86efac;
+      --up-bg: #fef3c7;
+      --up-fg: #92400e;
+      --up-bd: #fcd34d;
+      --roll-bg: #dbeafe;
+      --roll-fg: #1e40af;
+      --roll-bd: #93c5fd;
+      --ind-bg: #f3e8ff;
+      --ind-fg: #6b21a8;
+      --ind-bd: #d8b4fe;
+      --closed-bg: #f1f5f9;
+      --closed-fg: #475569;
+      --closed-bd: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    header.card {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 800; margin: 2px 0; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #f1f5f9; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .filter-bar {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-bar input,
+    .filter-bar select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .filter-bar input { flex: 1 1 280px; min-width: 200px; }
+    .filter-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .count-badge { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .status-open { background: var(--open-bg); color: var(--open-fg); border-color: var(--open-bd); }
+    .status-upcoming { background: var(--up-bg); color: var(--up-fg); border-color: var(--up-bd); }
+    .status-rolling { background: var(--roll-bg); color: var(--roll-fg); border-color: var(--roll-bd); }
+    .status-indirect { background: var(--ind-bg); color: var(--ind-fg); border-color: var(--ind-bd); }
+    .status-closed { background: var(--closed-bg); color: var(--closed-fg); border-color: var(--closed-bd); }
+
+    .bucket {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bucket h2 { margin: 0; font-size: 15px; }
+    .bucket-desc { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .item-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-cat { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .item-name { font-size: 13px; font-weight: 700; }
+    .item-grant { font-size: 13px; font-weight: 600; margin-top: 4px; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .item-foot {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    thead tr {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    th {
+      padding: 11px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    a.ext-link {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    a.ext-link:hover { text-decoration: underline; }
+
+    .info-banner {
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .info-banner strong { color: var(--text); }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .tip-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .tip-box strong { color: var(--text); }
+    .tip-title { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .print-only { display: none; }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bucket-grid, .tips-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 20px; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10.5px; }
+      .container { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .print-section { margin-top: 18px; }
+      .print-section h2 { font-size: 13px; margin: 0 0 6px; page-break-after: avoid; }
+      table { font-size: 9.5px; }
+      th, td { border: 1px solid #cbd5e1; padding: 5px 6px; }
+      tr { page-break-inside: avoid; }
+      a { color: #1d4ed8 !important; text-decoration: underline; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">Finansieringsguide · Uppdaterad 27 november 2026</div>
+          <h1>Skolyoga – Aktuella medel &amp; budgetar 2026–2027</h1>
+          <p class="subtitle">
+            Samlad översikt över 59 finansieringsvägar för hälsofrämjande arbete med barn, unga och skola: samtliga 21 regioner, statliga myndigheter, större stiftelser samt 15 strategiska kommuner (inkl. IOP).
+          </p>
+        </div>
+        <div class="actions no-print">
+          <button id="btnPrint" type="button" class="btn btn-primary">Skriv ut / Spara PDF</button>
+          <button id="btnCsv" type="button" class="btn">Ladda ner CSV (Excel)</button>
+          <button id="btnCopy" type="button" class="btn">Kopiera e-posttext</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Kartlagda källor</div>
+          <div class="kpi-val" id="kpiTotal">59</div>
+          <div class="kpi-sub">21 reg · 10 stat · 13 stift · 15 kom</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Öppet just nu</div>
+          <div class="kpi-val" style="color: var(--open-fg);" id="kpiOpen">5</div>
+          <div class="kpi-sub">Deadlines nov 2026 – feb 2027</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Kommande vinter/vår 2027</div>
+          <div class="kpi-val" style="color: var(--up-fg);" id="kpiUpcoming">23</div>
+          <div class="kpi-sub">Planera ansökningar jan–jun</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Löpande &amp; IOP</div>
+          <div class="kpi-val" style="color: var(--roll-fg);" id="kpiRolling">17</div>
+          <div class="kpi-sub">Arvsfonden, IOP, 1:1-medel</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="no-print" style="display:flex;flex-direction:column;gap:12px;">
+      <nav class="tabs" role="tablist" aria-label="Kategorier">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Översikt &amp; Årshjul</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="regioner">Regioner (21)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="statsbidrag">Statsbidrag (10)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="stiftelser">Stiftelser &amp; Fonder (13)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="kommuner">Kommuner &amp; IOP (15)</button>
+      </nav>
+
+      <div class="card filter-bar">
+        <input id="searchInput" type="search" placeholder="Sök på region, stiftelse, kommun, 'skolfrånvaro', 'levnadsvanor', 'IOP'..." />
+        <div class="filter-right">
+          <select id="statusFilter">
+            <option value="all">Alla statusar</option>
+            <option value="open">Öppet nu</option>
+            <option value="upcoming">Kommande vinter/vår 2027</option>
+            <option value="rolling">Löpande / IOP</option>
+            <option value="indirect">Indirekt via skola/kommun</option>
+            <option value="closed">Stängt (nästa omgång 2027)</option>
+          </select>
+          <span id="countBadge" class="count-badge"></span>
+        </div>
+      </div>
+    </div>
+
+    <main id="appContent" class="no-print" style="display:flex;flex-direction:column;gap:14px;"></main>
+
+    <section class="card" style="padding: 18px 20px;">
+      <h2 style="margin:0;font-size:15px;">Fyra strategiska nycklar för Skolyogas finansiering 2026–2027</h2>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <div class="tip-title">1. Skola vs. Folkhälsa (Regioner)</div>
+          Regioner finansierar inte kommunernas kärnuppdrag i skolan. Formulera regionala ansökningar kring <strong>hälsofrämjande skyddsfaktorer, goda levnadsvanor (sömn, stresshantering, rörelse) och minskade hälsoklyftor</strong> hos barn och unga.
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">2. Indirekta statsbidrag i skoldialog</div>
+          Kommuner och huvudmän får miljardstöd via <strong>Skolverket</strong> (stärkt kunskapsutveckling, elevhälsa), <strong>Socialstyrelsen</strong> (skolsociala team) och <strong>SKR-överenskommelsen (1,3 mdkr)</strong>. Visa rektor/skolchef vilka medel som kan finansiera er personalutbildning.
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">3. Stiftelser = snabbaste vägen i vinter</div>
+          Mellan december 2026 och februari 2027 stänger flera av Sveriges starkaste barn- och hälsostiftelser: <strong>Erling-Persson (18 dec)</strong>, <strong>Idéer för livet (15 jan)</strong>, <strong>Postkodlotteriets Stiftelse (15 jan)</strong>, <strong>Clas Groschinsky (31 jan)</strong> och <strong>Prins Gustaf Adolf/Sibylla (28 feb)</strong>.
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">4. Kommuner: satsa på IOP för skalning</div>
+          Vanliga föreningsbidrag kräver ofta lokalförening. <strong>IOP (Idéburet offentligt partnerskap)</strong> ger fleråriga samverkansavtal direkt med t.ex. utbildnings- och socialförvaltning – särskilt välutvecklat i Göteborg, Malmö, Uppsala, Helsingborg, Västerås och Umeå.
+        </div>
+      </div>
+    </section>
+
+    <div id="printContainer" class="print-only"></div>
+  </div>
+
+  <script>
+    const DATA = {
+      regioner: [
+        { name: "Region Blekinge", grant: "Allmänt föreningsstöd (folkhälsa); Sociala investeringsmedel", budget: "Fastställs årligen i regionbudget", period: "Föreningsstöd: senast 30 juni (2027 för 2028); Sociala inv.: Löpande", status: "rolling", statusLabel: "Löpande (Sociala inv.)", notes: "Föreningsstöd kräver länsövergripande spridning. Sociala investeringar fokuserar på barn/unga i samverkan med regionen.", url: "https://regionblekinge.se/kultur-och-bildning/soka-regionala-kulturmedel/soka-foreningsstod---allmanna.html" },
+        { name: "Region Dalarna", grant: "Verksamhetsstöd – ideella föreningar med länsansvar (Folkhälsa)", budget: "Beslutas i dec 2026 inför 2027", period: "Stängt för 2027 (24 aug–27 sep 2026); nästa aug–sep 2027", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Kräver länsansvar och verksamhet i Dalarnas län. Prioriterar barn/unga och att motverka ensamhet.", url: "https://www.regiondalarna.se/om-oss/bidrag-och-stipendier/bidrag-och-stipendier-privatperson-forening-eller-organisation/verksamhetsstod/ideell-forening-med-lansansvar/" },
+        { name: "Region Gotland", grant: "Verksamhetsstöd sociala föreningar; Projektmedel (anslag 1:1); Fritidsstöd", budget: "~29 Mkr/år (anslag 1:1, max 50 %); +3 Mkr/år fritid", period: "Sociala föreningar: senast 1 nov (stängt); Projektmedel 1:1: Löpande", status: "rolling", statusLabel: "Löpande (1:1)", notes: "Sociala föreningar kräver säte/verksamhet på Gotland. Projektmedel kopplas till Vårt Gotland 2040 efter förhandsdialog.", url: "https://gotland.se/utveckla-gotland/sok-finansiering-och-stod/sok-pengar-till-projekt" },
+        { name: "Region Gävleborg", grant: "Regionalt verksamhetsbidrag folkhälsa; Utvecklingsmedel; Sociala investeringar; IOP", budget: "Beslutas årligen av Hållbarhetsnämnden", period: "Verksamhetsbidrag: 1 maj–31 aug (nästa maj 2027); Sociala inv./IOP: Löpande", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Barn och unga prioriteras uttryckligen. Har tidigare finansierat sociala investeringar för skolnärvaro & fysisk aktivitet i skolan.", url: "https://www.regiongavleborg.se/samverkanswebben/folkhalsa/utvecklingsmedel/verksamhetsbidrag/" },
+        { name: "Region Halland", grant: "Stöd till distriktsorganisationer (barn/unga); Regionalt projektstöd; IOP", budget: "Nytt regelverk införs 2027; projektstöd ur regionala utvecklingsmedel", period: "Projektstöd: Löpande/utlysningar 2027; Distriktsstöd: årligen", status: "rolling", statusLabel: "Löpande", notes: "Nya riktlinjer för barn-/ungdomsverksamhet under arbete inför 2027. Projektstöd kräver regional nytta, ej ordinarie drift.", url: "https://www.regionhalland.se/utveckling-och-tillvaxt/stod-och-finansiering/projektstod" },
+        { name: "Region Jämtland Härjedalen", grant: "Verksamhetsbidrag organisationer (folkhälsa, demokrati, lärande); anslag 1:1", budget: "Fastställs i Regionplan 2027–2029 (stramt budgetläge)", period: "Stängt för 2027 (1 juni–1 sep 2026); nästa juni 2027", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Kräver regional verksamhet och medfinansiering. Regionplan 2027 ger uppdrag om kultur som hälsofrämjande komplement.", url: "https://app.bidragsportalen.se/bidrag/verksamhetsbidrag-organisationer-2026" },
+        { name: "Region Jönköpings län", grant: "Bidrag till organisationer inom folkhälsoområdet; Projekt folkhälsa", budget: "Grundstöd 0,5 pbb (~29 600 kr) + rörligt verksamhetsstöd", period: "Stängt för 2027 (1 juni–1 okt 2026); nästa juni 2027", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Krav på länsövergripande verksamhet i minst 5 kommuner och anslutning till statsbidragsberättigat riksförbund.", url: "https://app.bidragsportalen.se/bidrag/bidrag-till-organisationer-inom-folkhalsoomradet-2026" },
+        { name: "Region Kalmar län", grant: "Projektbidrag särskilda satsningar; Grundbidrag & Organisationsbidrag", budget: "Projektbidrag: max 200 000 kr/projekt (upp till 100 % externa kostn.)", period: "Projekt 2026 (rörelse/hälsa) stängde 30 sep; Grund-/org.bidrag: våren 2027", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Öppet för ideella med lokal/regional verksamhet i Kalmar län. Ny organisation börjar med grundbidrag.", url: "https://utveckling.regionkalmar.se/finansiering-och-bidrag/stod-till-civila-samhallet/" },
+        { name: "Region Kronoberg", grant: "Tillsammans för Hälsa (projektstöd folkhälsa); Bidrag ungdomsorganisationer", budget: "10 000 kr eller 25 000 kr/projekt (Tillsammans för Hälsa)", period: "Tillsammans för Hälsa: bevaka våren 2027; Ungdomsorg.: senast 1 maj 2027", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Ideella föreningar i Kronobergs län; särskilt fokus på barn, unga och sårbara grupper.", url: "https://www.regionkronoberg.se/om-region-kronoberg/projektstod-fonder-och-bidrag/" },
+        { name: "Region Norrbotten", grant: "Regionalt projektstöd (Utveckla Norrbotten); Kultur & hälsa; IOP", budget: "Max 50 % medfinansiering (EU/nationell samfinansiering prioriteras)", period: "Löpande året runt (via formuläret Tidig projektidé)", status: "rolling", statusLabel: "Löpande", notes: "Strategisk plan 2027–2029 prioriterar folkhälsa, prevention & ungas psykiska hälsa. Kräver dialog med strateger.", url: "https://utvecklanorrbotten.se/projektstod/ansok-om-projektstod/" },
+        { name: "Region Skåne", grant: "1) HSN föreningsbidrag; 2) Ökad psykisk hälsa hos unga (PVN); 3) IOP", budget: "HSN: 3,6 Mkr (2026); PVN: årlig budgetram", period: "HSN 2027: ÖPPET t.o.m. 30 nov 2026! PVN ungas hälsa stängde 1 sep (nästa hösten 2027)", status: "open", statusLabel: "Öppet nu (30 nov)", notes: "PVN-stödet matchar Skolyoga (psykiskt välbefinnande & levnadsvanor), kräver minst 6 skånska kommuner.", url: "https://vardgivare.skane.se/uppdrag-avtal/bidrag-ideella-sektorn/" },
+        { name: "Region Stockholm", grant: "Verksamhetsbidrag till ideella organisationer för jämlik hälsa (PVN)", budget: "14 510 000 kr för 2027 (95 organisationer)", period: "2027 just beslutat (26 nov). Ettåriga bidrag för 2028 öppnar april–juni 2027", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Största regionala potten. Kräver evidens/beprövad metod & annan intäkt. Ej primärkommunalt skolansvar.", url: "https://www.regionstockholm.se/halsa-sjukvard/avgifter-och-bidrag/soka-verksamhetsbidrag/" },
+        { name: "Region Sörmland", grant: "Regionstyrelsens organisationsbidrag (hälsa, demokrati, hållbar utveckling)", budget: "Grund- + medlemsbidrag (fastställs årligen av RS)", period: "Stängt (2026 stängde 20 okt 2026); nästa hösten 2027", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Ideella läns-/distriktsorganisationer med regional verksamhet i Sörmland.", url: "https://utvecklasormland.se/finansiering-och-stod2/for-foreningar/regionstyrelsen-organisationsbidrag/" },
+        { name: "Region Uppsala", grant: "Projektbidrag för barns och ungas hälsa", budget: "1 200 000 kr för 2027 (7 projekt à 35 000–470 500 kr)", period: "2027 just beslutat (26 nov). Öppnar igen våren 2027 (för 2028)", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Klockren träff: goda levnadsvanor (sömn, stresshantering, fysisk aktivitet). Stödde bl.a. rörelse i förskolan.", url: "https://regionuppsala.se/utveckling/bidrag-och-stod/stod-till-folkhalsa/projektbidrag-for-barns-och-ungas-halsa/" },
+        { name: "Region Värmland", grant: "Barns & ungas hälsa (projekt/arrangemang); God och jämlik hälsa", budget: "500 000 kr (2026, fördubblad pott; 5 000–90 000 kr/projekt)", period: "Barns & ungas hälsa: bevaka våren 2027; God & jämlik hälsa 2027: kommande", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Fokus på skyddsfaktorer: goda levnadsvanor, framtidstro, trygga relationer och fullföljda studier.", url: "https://www.regionvarmland.se/regionvarmland/halsa--vard/alla-barns-och-ungas-halsa/projekt--och-arrangemangsbidrag-for-att-framja-barns-och-ungas-halsa" },
+        { name: "Region Västerbotten", grant: "Folkhälsobidrag (aktivitetsbidrag); UtU Utvecklingsbidraget Unga", budget: "Beslutas årligen inom folkhälsobudget", period: "2027 stängt; för 2028 öppnar i sep 2027 (bevakningslista finns)", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Avgränsade förebyggande/hälsofrämjande aktiviteter med kunskapsspridning i Västerbotten.", url: "https://www.regionvasterbotten.se/folkhalsa/folkhalsobidrag" },
+        { name: "Region Västernorrland", grant: "Projektstöd Folkhälsa (inkl. särskilda satsningar); Verksamhetsstöd Folkhälsa", budget: "1 000 000 kr/år totalt (Särskild satsning 2026: max 40 000 kr/projekt)", period: "Särskild satsning stängde 2 okt 2026 (bevakning finns); Verksamhetsstöd: 1 juni 2027", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Kostnadsfria insatser i länet. Verksamhetsstöd kräver minst 2 års dokumenterad regional folkhälsoverksamhet.", url: "https://www.rvn.se/sv/utveckla-vasternorrland/stod-och-finansiering/folkhalsostod/" },
+        { name: "Region Västmanland", grant: "Kultur- och föreningsbidrag; Projektfinansiering (regional utveckling)", budget: "Fastställs i årlig förvaltningsbudget", period: "Varierar per utlysning (kulturprojekt våren m.m.)", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Saknar separat öppen folkhälsopott för skola/unga; satsning på kultur i skolan sker via kommuner/skolor.", url: "https://regionvastmanland.se/utveckling/bidrag-och-stod/kultur-och-foreningsbidrag/" },
+        { name: "Västra Götalandsregionen (VGR)", grant: "1) Projektstöd social ekonomi; 2) Verksamhetsstöd folkhälsa (3-årigt); 3) IOP", budget: "Social ekonomi: 20 000–200 000 kr/projekt; Verksamhetsstöd: ingen maxgräns", period: "Projektstöd social ekonomi: ÖPPET t.o.m. 15 feb 2027! Verksamhetsstöd 2026–2028 pågår", status: "open", statusLabel: "Öppet nu (15 feb)", notes: "Projektstöd social ekonomi stödjer uttryckligen spridning av fungerande metoder i ny geografi. Infoträff 25 jan 2027.", url: "https://www.vgregion.se/kultur/kulturstod/kulturstod/projektstod-social-ekonomi/" },
+        { name: "Region Örebro län", grant: "Föreningsstöd (nya riktlinjer fr.o.m. 2027); Kultur och hälsa", budget: "~19,3 Mkr till föreningar (2024 års utfall, exkl. studieförbund)", period: "2027-omgången var 1–30 juni 2026; nästa juni 2027 för 2028", status: "upcoming", statusLabel: "Kommande juni 2027", notes: "Starkt fokus på ungas psykiska hälsa inom Kultur & hälsa (bl.a. Dans för hälsa). Nya riktlinjer gäller från 2027.", url: "https://www.regionorebrolan.se/sv/stod-och-bidrag/bidrag-och-kulturstipendier/foreningsstod/" },
+        { name: "Region Östergötland", grant: "Förenings-/organisationsbidrag hälso- & sjukvård; Barn- & ungdomsorg.", budget: "Fastställs i HSN-budget i december årligen", period: "HSN 2027 stängt (öppnar sommaren 2027); Barn-/ungdomsorg.: slutet jan–maj 2027", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "HSN-bidrag öppet för andra ideella inom jämlik hälsa; kräver länsförening/geografisk spridning i länet.", url: "https://www.regionostergotland.se/ro/det-har-gor-vi/halsa-och-vard/din-och-andras-halsa/sok-forenings--och-organisationsbidrag" }
+      ],
+      statsbidrag: [
+        { name: "Folkhälsomyndigheten", path: "Direkt (Skolyoga söker)", grant: "Verksamhets- & projektbidrag psykisk hälsa och suicidprevention", budget: "~150 Mkr/år totalt till ideella organisationer", period: "2027 stängde 8 sep 2026; nästa hösten 2027 (för 2028)", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Skolyoga har redan finansiering härifrån (Hemmayoga). Starkast nationella pott för psykisk hälsa & prevention.", url: "https://www.folkhalsomyndigheten.se/om-folkhalsomyndigheten/statsbidrag/statsbidrag-att-soka/" },
+        { name: "Allmänna arvsfonden", path: "Direkt (Skolyoga söker)", grant: "Projektstöd (Barn & unga) samt Effektstöd", budget: "Stora fleråriga projekt (upp till 3 år, 80–100 % täckning)", period: "Löpande ansökan året runt (beslut löpande bl.a. dec/vår)", status: "rolling", statusLabel: "Löpande", notes: "Kräver nyskapande verksamhet/metodutveckling med barn/unga delaktiga, eller effektstöd för spridning av tidigare projekt.", url: "https://www.arvsfonden.se/ansoka" },
+        { name: "MUCF", path: "Direkt (Skolyoga söker)", grant: "Projektbidrag (bl.a. Stödja ungas organisering & Ungas etablering)", budget: "30 Mkr (etablering 2026) + övriga projektpottar", period: "Öppnar i januari 2027 (2026 var 7 jan–18 feb)", status: "upcoming", statusLabel: "Kommande jan 2027", notes: "MUCF stärker samordningen kring barns & ungas psykiska hälsa 2026–2027. Bevaka öppningen direkt i januari!", url: "https://www.mucf.se/bidrag" },
+        { name: "MUCF", path: "Direkt (Skolyoga söker)", grant: "Organisationsbidrag för barn- och ungdomsorganisationer", budget: ">220 Mkr/år totalt (105 organisationer 2026)", period: "Öppnar juni–1 sep årligen (för nästkommande år)", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Höga medlemskrav: demokratisk medlemsorg. med minst 60 % medlemmar 6–25 år och regional spridning.", url: "https://www.mucf.se/bidrag/statsbidrag/organisationsbidrag/barn-och-ungdomsorganisationer" },
+        { name: "Socialstyrelsen", path: "Direkt (Skolyoga söker)", grant: "Motverka ofrivillig ensamhet & Informatörsverksamhet psykisk ohälsa", budget: "Flera tiotals Mkr/år (MOE ~48,5 Mkr+ i tidigare utlysningar)", period: "2027 stängde hösten 2026; bevaka kalendern 2027", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Kräver minst 2 års verksamhet. Informatörsbidraget gäller utbildningar/möten om psykisk ohälsa.", url: "https://statsbidrag.socialstyrelsen.se/organisationer/" },
+        { name: "Svenska ESF-rådet (ESF+)", path: "Direkt / Samverkan", grant: "Regionala utlysningar mot skolfrånvaro & social inkludering", budget: "T.ex. Sydsverige: 55 Mkr (2027–2029) inkl. skolfrånvaro", period: "Sydsverige: stänger 1 mars 2027; fler regionala utlysningar löpande", status: "upcoming", statusLabel: "Kommande (1 mar)", notes: "EU:s socialfond. Uttryckligt fokus på att minska skolfrånvaro! Kräver medfinansiering och ofta kommun-/skolsamverkan.", url: "https://www.esf.se/" },
+        { name: "Regeringen & SKR", path: "Indirekt (kommun/region)", grant: "Överenskommelse: Psykisk hälsa och suicidprevention", budget: "1,3 miljarder kr (2026) till kommuner & regioner", period: "Pågår löpande (del av 10-årig nationell strategi 2025–2034)", status: "indirect", statusLabel: "Indirekt (Skola/Kom)", notes: "Kommuner & regioner använder dessa medel för tidiga/förebyggande insatser för barn och unga – referera till detta i dialog!", url: "https://www.regeringen.se/pressmeddelanden/2025/12/13-miljarder-kronor-till-kommuner-och-regioner-for-insatser-inom-psykisk-halsa-och-suicidprevention-2026/" },
+        { name: "Skolverket", path: "Indirekt (skola/huvudman)", grant: "Statsbidrag för stärkt kunskapsutveckling 2027", budget: "Miljardanslag till skolhuvudmän (ramar uppdateras 2027)", period: "Löpande rekvisition/ansökan 2027 (e-tjänst stängd 16 dec–11 jan)", status: "indirect", statusLabel: "Indirekt (Skola)", notes: "Huvudmän kan finansiera kompensatoriska insatser & kompetensutveckling av personal – hjälp rektorer se kopplingen!", url: "https://www.skolverket.se/styrning-och-ansvar/statsbidrag/hitta-statsbidrag/statsbidrag-for-starkt-kunskapsutveckling-2027" },
+        { name: "Skolverket", path: "Indirekt (skola/huvudman)", grant: "Statsbidrag för personalförstärkning 2027 (Elevhälsa & studiero)", budget: "Inkl. 200 Mkr/år satsning på elevhälsan", period: "Öppet/rekvireras för 2027 av skolhuvudmän", status: "indirect", statusLabel: "Indirekt (Skola)", notes: "Avser elevhälsa, specialpedagogik, trygghet och studiero. Skapar utrymme i skolans budget för Skolyogas utbildningar.", url: "https://www.skolverket.se/styrning-och-ansvar/statsbidrag/hitta-statsbidrag/statsbidrag-for-personalforstarkning-2027" },
+        { name: "Socialstyrelsen", path: "Indirekt (kommun)", grant: "Statsbidrag för personalkostnader för skolsociala team 2027", budget: "Riktat statsbidrag till kommuner 2027", period: "Kommuner söker senast 1 juni 2027", status: "indirect", statusLabel: "Indirekt (Skola)", notes: "Stärker samverkan skola–socialtjänst för trygghet, studiero och närvaro – direkt koppling till Skolyogas målgrupp.", url: "https://statsbidrag.socialstyrelsen.se/" }
+      ],
+      stiftelser: [
+        { name: "Familjen Erling-Perssons Stiftelse", grant: "Barns och ungdomars utveckling", budget: "Större långsiktiga anslag (ofta miljonbelopp)", period: "ÖPPET NU: 9 nov–18 dec 2026 (2 omgångar/år)", status: "open", statusLabel: "Öppet nu (18 dec)", notes: "Riktar sig till etablerade organisationer med mätbar, varaktig förändring för utsatta barn och unga.", url: "https://familjenerlingperssonsstiftelse.se/" },
+        { name: "Skandias stiftelse Idéer för livet", grant: "Projektstöd för barns & ungas hälsa och trygghet", budget: "Behovsprövat stipendium (material, utbildning, metoder)", period: "ÖPPET – nästa deadline 15 januari 2027 (4 ggr/år)", status: "open", statusLabel: "Öppet nu (15 jan)", notes: "Stöder t.ex. Dans för hälsa och Mind. Finansierar utbildningsmaterial och ledarutbildning (ej fasta löner/hyra).", url: "https://www.ideerforlivet.se/om-projekt/ansok-om-stod/" },
+        { name: "Svenska Postkodlotteriets Stiftelse", grant: "Starkare Tillsammans / Grannskapsinitiativet / Sverige & världen", budget: "20 000–60 000 kr (Grannskap); större belopp i utlysningar", period: "Starkare Tillsammans: 15 jan 2027; Grannskapsinitiativet: Löpande", status: "open", statusLabel: "Öppet nu (15 jan)", notes: "Obs: Grannskapsinitiativet kräver öppna gratisaktiviteter för allmänheten i grannskapet (ej slutna skolklasser).", url: "https://postkodlotterietsstiftelse.se/vara-stod/utlysningar/" },
+        { name: "Stiftelsen Clas Groschinskys Minnesfond", grant: "Stöd till social verksamhet för barn", budget: "Max 100 000 kr/år i upp till 3 år", period: "Kommande – sista ansökningsdag 31 januari 2027", status: "upcoming", statusLabel: "Kommande (31 jan)", notes: "Klockren träff: barns välbefinnande, psykiska ohälsa och socialt arbete i hem, förskola och skola.", url: "https://www.groschinsky.org/" },
+        { name: "Prins Gustaf Adolfs & prinsessan Sibyllas minnesfond", grant: "Projekt för barn och ungdomar", budget: "Projektbidrag (avgörande medfinansiering)", period: "Kommande – öppnar 1 jan–28 feb 2027", status: "upcoming", statusLabel: "Kommande (jan–feb)", notes: "Ideella org. (politiskt obundna) för barns & ungas fysiska och psykiska välbefinnande, idrott/hälsa & lärande.", url: "https://app.bidragsportalen.se/bidrag/bidrag-till-projekt-som-foreningar-organisationer-eller-andra-sammanslutningar-genomfor-for-barn-och-ungdomar-2026" },
+        { name: "Kronprinsessparets Stiftelse", grant: "Organisations- och projektstöd barn & unga", budget: "Större projekt- och skalningsstöd", period: "Återkommande utlysningar (beslut bl.a. höst/vår)", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Exakt ändamål: främja god hälsa och motverka utanförskap bland barn/unga i Sverige (stöder bl.a. skolinitiativ som Edly).", url: "https://www.kronprinsessparetsstiftelse.se/" },
+        { name: "Tim Bergling Foundation", grant: "Partnerskap & projekt mot ungas psykiska ohälsa", budget: "Fleråriga strategiska anslag", period: "Löpande dialog / riktade samarbeten", status: "rolling", statusLabel: "Löpande dialog", notes: "Fokuserar specifikt på psykisk hälsa och suicidprevention bland barn och unga, inkl. skola och mötesplatser.", url: "https://www.timberglingfoundation.org/" },
+        { name: "Radiohjälpen", grant: "Kronprinsessan Victorias fond & Idrott mot psykisk ohälsa", budget: "Minst 70 000 kr (1–2-åriga projekt)", period: "Årlig utlysning (vår/sommar för nästkommande år)", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Målgrupp barn/unga upp till 25 år med funktionsnedsättning inkl. psykisk ohälsa. Kräver medfinansiering.", url: "https://www.radiohjalpen.se/sok-medel/nationellt" },
+        { name: "Jerringfonden", grant: "Aktivitetsbidrag barn/unga med särskilda behov + Fortbildning", budget: "Max 30 000 kr (aktivitetsbidrag)", period: "Öppnar 1 sep–20 okt 2027", status: "closed", statusLabel: "Stängt (nästa sep)", notes: "Kan sökas av både föreningar och skolor för barn/unga med särskilda behov eller social utsatthet.", url: "https://jerringfonden.se/" },
+        { name: "Gålöstiftelsen", grant: "Organisations- och projektstöd barn & unga", budget: "Projekt- och organisationsbidrag", period: "Årliga omgångar via ansökningsportalen", status: "upcoming", statusLabel: "Kommande 2027", notes: "Geografiskt krav: barn och unga i Storstockholm.", url: "https://portal.galostiftelsen.se/" },
+        { name: "Stiftelsen Kungl. Patriotiska Sällskapet", grant: "Sociala projekt barn och ungdom (Understödsfonden)", budget: "Projektbidrag för gruppverksamhet", period: "Årliga utlysningar", status: "upcoming", statusLabel: "Kommande 2027", notes: "Stöder sociala projekt för barn och unga i utsatta situationer för ökad gemenskap och livskvalitet.", url: "https://kungligapatriotiskasallskapet.se/" },
+        { name: "Stiftelsen Allmänna Barnhuset", grant: "Forsknings- och utvecklingsmedel", budget: "Årliga forsknings-/utvärderingsanslag", period: "Årlig ansökningsomgång (vår/höst)", status: "upcoming", statusLabel: "Kommande 2027", notes: "För forskning/utvärdering kring utsatta barn och unga – stark möjlighet i samarbete med universitet.", url: "https://allmannabarnhuset.se/forskning/sok-forskningsbidrag/" },
+        { name: "Sparbanksstiftelserna (regionala/lokala)", grant: "Lokala/regionala bidrag barn, unga, hälsa & utbildning", budget: "Varierar från 10 000 kr till mångmiljonbelopp", period: "Ofta 2–4 ansökningsomgångar/år eller löpande", status: "rolling", statusLabel: "Löpande / Flera ggr", notes: "Finns i stora delar av Sverige (Skåne, Norrland, Sjuhärad, Nya m.fl.). Perfekt vid lokala skolsatsningar.", url: "https://www.sparbanksstiftelserna.se/" }
+      ],
+      kommuner: [
+        { name: "Stockholms stad", grant: "Socialförvaltningens föreningsstöd; Stadsdelsnämndernas lokala stöd; IOP", budget: "Betydande miljonbudgetar per nämnd/stadsdel", period: "Socialförv. 2027 stängde 30 maj 2026 (nästa maj 2027); Stadsdelar aug–nov", status: "upcoming", statusLabel: "Kommande maj 2027", notes: "Kräver lokal verksamhet i staden/stadsdelen samt minst 2 års dokumenterad verksamhet.", url: "https://foreningsservice.stockholm/stod-till-foreningar-och-organisationer/socialstod/foreningsstod-fran-socialforvaltningen/" },
+        { name: "Göteborgs Stad", grant: "Socialförvaltningarnas verksamhetsbidrag; Idrott & förening; IOP med Grundskoleförvaltningen", budget: "5,13 Mkr (särskilt verksamhetsbidrag IOF 2027) + stora sociala potter & IOP", period: "Verksamhetsbidrag årligen (beslut nov); IOP: Löpande dialog", status: "rolling", statusLabel: "Löpande (IOP)", notes: "Föregångare på IOP – har bl.a. aktiva IOP-avtal gemensamt mellan Socialförvaltning och Grundskoleförvaltning!", url: "https://goteborg.se/wps/portal?uri=gbglnk%3A202161113038303" },
+        { name: "Malmö stad", grant: "Organisationsstöd socialt område & funktionsstöd; Hållbarhetsbidrag; IOP (Malmöandan)", budget: "6,7 Mkr (funktionsstöd 2026) + riktade miljon-IOP (bl.a. Jämlik hälsa 2027)", period: "Organisationsstöd: 1 april–31 maj 2027 (för 2028); IOP: Löpande", status: "upcoming", statusLabel: "Kommande april 2027", notes: "Kontakta utvecklingssekreterare före första ansökan. Mycket etablerad struktur för IOP.", url: "https://malmo.se/For-foreningar/Ideburet-offentligt-partnerskap-IOP.html" },
+        { name: "Uppsala kommun", grant: "Idéburet offentligt partnerskap (IOP) inkl. Utbildningsnämnden; Föreningsbidrag", budget: "Fleråriga IOP-avtal (bl.a. 2026–2029 för barns & ungas hälsa)", period: "IOP: Löpande dialog; Föreningsbidrag: årliga omgångar", status: "rolling", statusLabel: "Löpande (IOP)", notes: "Utbildningsnämnden deltar direkt i IOP för god och jämlik hälsa hos barn och unga – stark förebild!", url: "https://www.uppsala.se/kultur-idrott-fritid/foreningar/ideburet-offentligt-partnerskap/" },
+        { name: "Linköpings kommun", grant: "Föreningsbidrag social- och omsorgsnämnden; IOP för psykisk hälsa/mötesplatser", budget: "Fastställs i årlig nämndbudget (fleråriga bidrag under införande)", period: "Öppnar 1 sep årligen; IOP: Löpande dialog", status: "rolling", statusLabel: "Löpande (IOP)", notes: "Tydlig handlingsplan för suicidprevention och förebyggande insatser i skola med IOP som verktyg.", url: "https://www.linkoping.se/uppleva-och-gora/foreningsliv-bidrag-och-tillstand/bidrag-till-foreningar-arrangemang-och-aktiviteter/samtliga-bidrag" },
+        { name: "Örebro kommun", grant: "Bidrag för sociala föreningar; Föreningsstöd; IOP", budget: "Fastställs årligen per nämnd", period: "Årliga ansökningsperioder inför kommande år", status: "upcoming", statusLabel: "Kommande 2027", notes: "Riktat mot sociala föreningar som kompletterar kommunens förebyggande arbete.", url: "https://www.orebro.se/kultur--fritid/foreningsstod/foreningsbidrag/sociala-foreningar.html" },
+        { name: "Västerås stad", grant: "Individ- & familjenämndens verksamhetsstöd; Löpande projektstöd; Lovaktiviteter; IOP", budget: "Fastställs per nämnd; projektstöd löpande under året", period: "Projekt-/arrangemangsstöd: Löpande (minst 1 mån före); Verksamhetsstöd: okt/nov", status: "rolling", statusLabel: "Löpande (Projekt/IOP)", notes: "Uttryckligen öppet för sociala föreningar inom barn/unga och psykisk ohälsa + aktiv IOP-modell.", url: "https://www.vasteras.se/uppleva-och-gora/foreningar-foreningsliv/bidrag-ekonomiskt-stod-till-foreningar.html" },
+        { name: "Helsingborgs stad", grant: "Idéburet offentligt partnerskap (IOP) barn & unga; Föreningsbidrag", budget: "Flera fleråriga IOP-avtal 2026–2029 via socialförvaltningen", period: "IOP: Löpande dialog med förvaltningen", status: "rolling", statusLabel: "Löpande (IOP)", notes: "En av Sveriges mest aktiva kommuner för IOP inom förebyggande arbete för barn och unga.", url: "https://oppnasoc.helsingborg.se/organisation/dokument-och-rapporter/samverkan/" },
+        { name: "Norrköpings kommun", grant: "Kultur- & fritidsnämndens föreningsbidrag (folkhälsa & välmående); IOP", budget: "+1,5 Mkr volymökning föreningsbidrag i budgetplan 2026–2027", period: "Årliga ansökningsperioder & löpande dialog", status: "upcoming", statusLabel: "Kommande 2027", notes: "Nämndens uppdragsplan 2026 prioriterar uttryckligen psykiskt och fysiskt välmående samt uppsökande arbete.", url: "https://norrkoping.se/" },
+        { name: "Jönköpings kommun", grant: "Föreningsbidrag; Lovaktivitetsbidrag; Samverkan civilsamhälle", budget: "Fastställs årligen i kultur- & fritidsbudget", period: "Lovbidrag inför respektive lov (jul/sport/sommar 2027)", status: "upcoming", statusLabel: "Kommande 2027", notes: "Kräver lokal verksamhet i Jönköpings kommun; bra ingång för avgiftsfria lovworkshops.", url: "https://www.jonkoping.se/fritid-kultur--natur/forening-och-foreningsstod/bidrag-till-foreningar-och-studieforbund/bidrag-och-regler-for-fritidsforeningar" },
+        { name: "Umeå kommun", grant: "Bidrag inom Idrott, fritid & folkhälsa; Rättigheter & samhällsnytta; IOP", budget: "Fastställs i budget 2027 (starkt fokus på förebyggande barnrätt)", period: "Årliga ansökningstider + IOP löpande dialog", status: "rolling", statusLabel: "Löpande (IOP)", notes: "Tydlig struktur via Föreningsbyrån med särskild kategori för folkhälsa och samhällsnytta.", url: "https://www.umea.se/upplevaochgora/foreningarforeningsliv/bidragochstod.4.27a2de8b172da059aced3.html" },
+        { name: "Lunds kommun", grant: "Föreningsbidrag; Förebyggande trygghets- och ungdomssatsningar; IOP", budget: "Utökade trygghets-/förebyggande medel i budget 2026–2028", period: "Årliga ansökningsomgångar & löpande IOP-dialog", status: "rolling", statusLabel: "Löpande (IOP)", notes: "Hög mottaglighet för forsknings-/evidensbaserade hälsofrämjande insatser i skolmiljö.", url: "https://lund.se/" },
+        { name: "Borås Stad", grant: "Fritids- och folkhälsonämndens stöd till sociala föreningar; IOP", budget: "Riktade verksamhetsbidrag & IOP (bl.a. ~600 tkr/avtal)", period: "Verksamhetsbidrag hösten inför kommande år; IOP löpande", status: "rolling", statusLabel: "Löpande (IOP)", notes: "Särskild Fritids- och folkhälsonämnd som kombinerar folkhälsa, föreningsstöd och IOP.", url: "https://www.boras.se/" },
+        { name: "Eskilstuna kommun", grant: "Verksamhetsbidrag särskild samhällsnytta; Barn & unga; Ledarutbildning; Lovstöd", budget: "Fastställs årligen per bidragstyp", period: "Verksamhetsbidrag: senast 30 april 2027; Sommarlov 2027: mars 2027", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Har uttryckligt bidrag för 'särskild samhällsnytta' samt ledarutbildningsbidrag.", url: "https://www.eskilstuna.se/e-tjanster-och-blanketter/ansok-om-foreningsbidrag" },
+        { name: "Gävle kommun", grant: "Medel för ökad integration, sammanhållning och social gemenskap; IOP", budget: "Riktade projektmedel till barn/unga & förebyggande arbete", period: "Löpande / riktade utlysningar (dela idé direkt på webben)", status: "rolling", statusLabel: "Löpande", notes: "Stödjer kostnadsfria aktiviteter för barn/unga mot ensamhet & utanförskap i samverkan med skola och föreningsliv.", url: "https://www.gavle.se/kommun-och-politik/samarbeten-projekt-och-arbetssatt/stod-till-insatser-inom-kommunens-bostadsforsorjningsansvar/" }
+      ]
+    };
+
+    const TIMELINE_BUCKETS = [
+      {
+        title: "Akut just nu (Nov – Dec 2026)",
+        desc: "Utlysningar som är öppna idag och stänger före årsskiftet.",
+        items: [
+          { cat: "Region", ...DATA.regioner.find(x => x.name === "Region Skåne") },
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Familjen Erling-Perssons Stiftelse") }
+        ]
+      },
+      {
+        title: "Vinterspurt (Jan – Feb 2027)",
+        desc: "Högkonjunktur för barn- och hälsostiftelser, MUCF och VGR:s sociala ekonomi.",
+        items: [
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Skandias stiftelse Idéer för livet") },
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Svenska Postkodlotteriets Stiftelse") },
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Stiftelsen Clas Groschinskys Minnesfond") },
+          { cat: "Statsbidrag", ...DATA.statsbidrag.find(x => x.name === "MUCF" && x.grant.includes("Projektbidrag")) },
+          { cat: "Region", ...DATA.regioner.find(x => x.name === "Västra Götalandsregionen (VGR)") },
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name.includes("Prins Gustaf")) }
+        ]
+      },
+      {
+        title: "Vår & Försommar (Mars – Juni 2027)",
+        desc: "Större regionala folkhälsopottar (inför 2028), ESF+ mot skolfrånvaro och kommunala stöd.",
+        items: [
+          { cat: "Statsbidrag/EU", ...DATA.statsbidrag.find(x => x.name.includes("ESF")) },
+          { cat: "Region", ...DATA.regioner.find(x => x.name === "Region Uppsala") },
+          { cat: "Region", ...DATA.regioner.find(x => x.name === "Region Stockholm") },
+          { cat: "Region", ...DATA.regioner.find(x => x.name === "Region Värmland") },
+          { cat: "Region", ...DATA.regioner.find(x => x.name === "Region Gävleborg") },
+          { cat: "Indirekt", ...DATA.statsbidrag.find(x => x.grant.includes("skolsociala team")) }
+        ]
+      },
+      {
+        title: "Löpande året runt (Arvsfonden, IOP & 1:1)",
+        desc: "Kan initieras när som helst genom tidig dialog.",
+        items: [
+          { cat: "Statsbidrag", ...DATA.statsbidrag.find(x => x.name === "Allmänna arvsfonden") },
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Tim Bergling Foundation") },
+          { cat: "Kommun (IOP)", ...DATA.kommuner.find(x => x.name === "Göteborgs Stad") },
+          { cat: "Kommun (IOP)", ...DATA.kommuner.find(x => x.name === "Uppsala kommun") },
+          { cat: "Kommun (IOP)", ...DATA.kommuner.find(x => x.name === "Helsingborgs stad") }
+        ]
+      }
+    ];
+
+    let activeTab = "overview";
+    const statusClass = {
+      open: "status-open",
+      upcoming: "status-upcoming",
+      rolling: "status-rolling",
+      indirect: "status-indirect",
+      closed: "status-closed"
+    };
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function matchesFilters(item, query, statusVal) {
+      if (statusVal !== "all" && item.status !== statusVal) return false;
+      if (!query) return true;
+      const hay = `${item.name} ${item.grant} ${item.budget} ${item.period} ${item.notes} ${item.path || ""} ${item.cat || ""}`.toLowerCase();
+      return hay.includes(query);
+    }
+
+    function renderTable(rows, showPath = false) {
+      if (!rows.length) {
+        return `<div class="card empty-state">Inga träffar matchade din sökning eller ditt filter.</div>`;
+      }
+      return `
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aktör</th>
+                  ${showPath ? '<th>Sökväg</th>' : ''}
+                  <th>Bidrag / Program</th>
+                  <th>Aktuell budget / belopp</th>
+                  <th>Ansökningsperiod</th>
+                  <th>Status</th>
+                  <th>Krav &amp; tips för Skolyoga</th>
+                  <th>Länk</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td style="font-weight:700;min-width:140px;">${esc(r.name)}</td>
+                    ${showPath ? `<td style="color:var(--muted);white-space:nowrap;">${esc(r.path)}</td>` : ''}
+                    <td style="min-width:180px;">${esc(r.grant)}</td>
+                    <td style="min-width:150px;font-weight:600;">${esc(r.budget)}</td>
+                    <td style="min-width:170px;color:var(--muted);">${esc(r.period)}</td>
+                    <td><span class="status-pill ${statusClass[r.status] || 'status-closed'}">${esc(r.statusLabel)}</span></td>
+                    <td style="min-width:220px;color:var(--muted);">${esc(r.notes)}</td>
+                    <td><a class="ext-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Öppna →</a></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOverview(query, statusVal) {
+      let totalShown = 0;
+      const sections = TIMELINE_BUCKETS.map(bucket => {
+        const filtered = bucket.items.filter(i => matchesFilters(i, query, statusVal));
+        totalShown += filtered.length;
+        if (!filtered.length) return "";
+        return `
+          <section class="card bucket">
+            <div>
+              <h2>${esc(bucket.title)}</h2>
+              <p class="bucket-desc">${esc(bucket.desc)}</p>
+            </div>
+            <div class="bucket-grid">
+              ${filtered.map(item => `
+                <article class="item-card">
+                  <div>
+                    <div class="item-head">
+                      <div>
+                        <span class="item-cat">${esc(item.cat)} · </span>
+                        <span class="item-name">${esc(item.name)}</span>
+                      </div>
+                      <span class="status-pill ${statusClass[item.status]}">${esc(item.statusLabel)}</span>
+                    </div>
+                    <div class="item-grant">${esc(item.grant)}</div>
+                    <div class="item-meta"><strong>Budget:</strong> ${esc(item.budget)}</div>
+                    <div class="item-meta"><strong>Period:</strong> ${esc(item.period)}</div>
+                    <div class="item-meta" style="margin-top:6px;">${esc(item.notes)}</div>
+                  </div>
+                  <div class="item-foot">
+                    <a class="ext-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Gå till utlysning →</a>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      document.getElementById("countBadge").textContent = `${totalShown} prioriterade fönster`;
+      return sections || `<div class="card empty-state">Inga prioriterade fönster matchade filtret.</div>`;
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const container = document.getElementById("appContent");
+
+      if (activeTab === "overview") {
+        container.innerHTML = renderOverview(q, st);
+        return;
+      }
+
+      const list = DATA[activeTab] || [];
+      const filtered = list.filter(i => matchesFilters(i, q, st));
+      document.getElementById("countBadge").textContent = `Visar ${filtered.length} av ${list.length}`;
+
+      let intro = "";
+      if (activeTab === "kommuner") {
+        intro = `
+          <div class="card info-banner">
+            <strong>Så angriper ni Sveriges 290 kommuner:</strong>
+            Nedan listas 15 av landets största och mest aktiva kommuner för föreningsstöd &amp; <strong>IOP (Idéburet offentligt partnerskap)</strong>. För övriga kommuner gäller samma tre spår: (1) lokala förenings-/projektbidrag via kultur-, fritids- eller socialnämnd, (2) fleråriga IOP-avtal kring ungas psykiska hälsa/skolnärvaro, samt (3) direkt dialog med skolchef/elevhälsa kring riktade statsbidrag (se fliken <em>Statsbidrag</em>).
+          </div>
+        `;
+      }
+      container.innerHTML = intro + renderTable(filtered, activeTab === "statsbidrag");
+    }
+
+    function buildPrintView() {
+      const sections = [
+        { title: "1. Samtliga 21 regioner (2026–2027)", rows: DATA.regioner, showPath: false },
+        { title: "2. Statsbidrag – direkta & indirekta via skola/kommun", rows: DATA.statsbidrag, showPath: true },
+        { title: "3. Större stiftelser & fonder", rows: DATA.stiftelser, showPath: false },
+        { title: "4. Strategiska kommuner & IOP (15 exempel)", rows: DATA.kommuner, showPath: false }
+      ];
+      document.getElementById("printContainer").innerHTML = sections.map(sec => `
+        <div class="print-section">
+          <h2>${esc(sec.title)}</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Aktör</th>
+                ${sec.showPath ? '<th>Sökväg</th>' : ''}
+                <th>Bidrag / Program</th>
+                <th>Budget / Belopp</th>
+                <th>Period &amp; Status</th>
+                <th>Krav &amp; Notering</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sec.rows.map(r => `
+                <tr>
+                  <td><strong>${esc(r.name)}</strong></td>
+                  ${sec.showPath ? `<td>${esc(r.path)}</td>` : ''}
+                  <td>${esc(r.grant)}</td>
+                  <td>${esc(r.budget)}</td>
+                  <td>${esc(r.period)} (${esc(r.statusLabel)})</td>
+                  <td>${esc(r.notes)}<br/><a href="${esc(r.url)}">${esc(r.url)}</a></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `).join("");
+    }
+
+    function exportCsv() {
+      const headers = ["Kategori", "Aktör", "Sökväg", "Bidrag / Program", "Budget / Belopp", "Ansökningsperiod", "Status", "Krav & tips", "Länk"];
+      const all = [
+        ...DATA.regioner.map(r => ["Region", r.name, "Direkt", r.grant, r.budget, r.period, r.statusLabel, r.notes, r.url]),
+        ...DATA.statsbidrag.map(r => ["Statsbidrag", r.name, r.path, r.grant, r.budget, r.period, r.statusLabel, r.notes, r.url]),
+        ...DATA.stiftelser.map(r => ["Stiftelse/Fond", r.name, "Direkt", r.grant, r.budget, r.period, r.statusLabel, r.notes, r.url]),
+        ...DATA.kommuner.map(r => ["Kommun", r.name, "Direkt / IOP", r.grant, r.budget, r.period, r.statusLabel, r.notes, r.url])
+      ];
+      const csvCell = v => `"${String(v || "").replace(/"/g, '""')}"`;
+      const csv = "\uFEFF" + [headers, ...all].map(row => row.map(csvCell).join(";")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Skolyoga_Finansieringsoversikt_2026_2027.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyEmailSummary() {
+      const pageUrl = window.location.href.startsWith("http") ? `\nSe hela interaktiva guiden här: ${window.location.href}\n` : "";
+      const txt = [
+        "Hej!",
+        "",
+        "Här är en samlad översikt över aktuella finansieringsmöjligheter för Skolyoga (uppdaterad nov 2026) – totalt 59 källor över samtliga 21 regioner, statsbidrag, större stiftelser och 15 kommuner.",
+        pageUrl,
+        "AKUTA & NÄRMASTE DEADLINES (NOV 2026 – FEB 2027):",
+        "• 30 nov 2026 – Region Skåne (HSN föreningsbidrag, 3,6 Mkr-ram): https://vardgivare.skane.se/uppdrag-avtal/bidrag-ideella-sektorn/",
+        "• 18 dec 2026 – Familjen Erling-Perssons Stiftelse (Barns & ungas utveckling): https://familjenerlingperssonsstiftelse.se/",
+        "• 15 jan 2027 – Skandia Idéer för livet (projektstöd barn & ungas hälsa/trygghet): https://www.ideerforlivet.se/om-projekt/ansok-om-stod/",
+        "• 15 jan 2027 – Postkodlotteriets Stiftelse (Starkare Tillsammans + löpande Grannskapsinitiativet): https://postkodlotterietsstiftelse.se/vara-stod/utlysningar/",
+        "• 31 jan 2027 – Clas Groschinskys Minnesfond (max 100 000 kr/år i upp till 3 år – hem, förskola, skola): https://www.groschinsky.org/",
+        "• Jan–feb 2027 – MUCF projektbidrag (öppnar i januari): https://www.mucf.se/bidrag",
+        "• 15 feb 2027 – Västra Götalandsregionen (Projektstöd social ekonomi, 20 000–200 000 kr): https://www.vgregion.se/kultur/kulturstod/kulturstod/projektstod-social-ekonomi/",
+        "• 28 feb 2027 – Prins Gustaf Adolfs & prinsessan Sibyllas minnesfond (öppnar 1 jan): https://app.bidragsportalen.se/bidrag/bidrag-till-projekt-som-foreningar-organisationer-eller-andra-sammanslutningar-genomfor-for-barn-och-ungdomar-2026",
+        "",
+        "STÖRRE VÅRFÖNSTER & LÖPANDE:",
+        "• Löpande året runt – Allmänna arvsfonden (Projektstöd & Effektstöd): https://www.arvsfonden.se/ansoka",
+        "• 1 mars 2027 – ESF+ Sydsverige (55 Mkr, fokus minskad skolfrånvaro): https://www.esf.se/",
+        "• Våren 2027 – Region Uppsala (1,2 Mkr, levnadsvanor/stress/sömn) & Region Stockholm (14,5 Mkr, april–juni 2027 inför 2028)",
+        "• Löpande – IOP (Idéburet offentligt partnerskap) med t.ex. Göteborg, Malmö, Uppsala, Helsingborg, Västerås & Umeå."
+      ].join("\n");
+
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById("btnCopy");
+        const orig = btn.textContent;
+        btn.textContent = "Kopierat!";
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      }).catch(() => {
+        alert("Kunde inte kopiera automatiskt – använd Skriv ut / CSV-knapparna i stället.");
+      });
+    }
+
+    const allItems = [...DATA.regioner, ...DATA.statsbidrag, ...DATA.stiftelser, ...DATA.kommuner];
+    document.getElementById("kpiTotal").textContent = allItems.length;
+    document.getElementById("kpiOpen").textContent = allItems.filter(x => x.status === "open").length;
+    document.getElementById("kpiUpcoming").textContent = allItems.filter(x => x.status === "upcoming").length;
+    document.getElementById("kpiRolling").textContent = allItems.filter(x => x.status === "rolling").length;
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        render();
+      });
+    });
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("statusFilter").addEventListener("change", render);
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    document.getElementById("btnCsv").addEventListener("click", exportCsv);
+    document.getElementById("btnCopy").addEventListener("click", copyEmailSummary);
+
+    buildPrintView();
+    render();
+  </script>
+</body>
+</html>
