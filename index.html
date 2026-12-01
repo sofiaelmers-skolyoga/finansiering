@@ -311,16 +311,123 @@
       font-size: 13px;
     }
 
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+    .btn-accent {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .btn-accent:hover { background: #dbeafe; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+    }
+    .modal-header h2 { margin: 2px 0 0; font-size: 17px; }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: #f1f5f9; color: var(--text); }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .field input, .field textarea {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    .draft-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .draft-area {
+      width: 100%;
+      min-height: 240px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
     .print-only { display: none; }
 
     @media (max-width: 820px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bucket-grid, .tips-grid { grid-template-columns: 1fr; }
+      .bucket-grid, .tips-grid, .profile-grid { grid-template-columns: 1fr; }
       h1 { font-size: 20px; }
     }
 
     @media print {
-      .no-print { display: none !important; }
+      .no-print, .modal-backdrop { display: none !important; }
       .print-only { display: block !important; }
       body { background: #fff !important; color: #000 !important; font-size: 10.5px; }
       .container { max-width: 100%; padding: 0; }
@@ -339,33 +446,34 @@
     <header class="card">
       <div class="header-top">
         <div>
-          <div class="eyebrow">Finansieringsguide · Uppdaterad 27 november 2026</div>
+          <div class="eyebrow">Finansieringsguide · Uppdaterad 30 november 2026</div>
           <h1>Skolyoga – Aktuella medel &amp; budgetar 2026–2027</h1>
           <p class="subtitle">
-            Samlad översikt över 59 finansieringsvägar för hälsofrämjande arbete med barn, unga och skola: samtliga 21 regioner, statliga myndigheter, större stiftelser samt 15 strategiska kommuner (inkl. IOP).
+            Samlad översikt över 62 finansieringsvägar för hälsofrämjande arbete med barn, unga och skola: samtliga 21 regioner, statliga myndigheter &amp; fonder (inkl. Arvsfonden), större stiftelser (inkl. Postkodstiftelsen, Solstickan, Kavlifonden) samt 15 strategiska kommuner (inkl. IOP).
           </p>
         </div>
         <div class="actions no-print">
           <button id="btnPrint" type="button" class="btn btn-primary">Skriv ut / Spara PDF</button>
           <button id="btnCsv" type="button" class="btn">Ladda ner CSV (Excel)</button>
           <button id="btnCopy" type="button" class="btn">Kopiera e-posttext</button>
+          <button id="btnProfile" type="button" class="btn btn-accent">AI-ansökningsassistent ✦</button>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-label">Kartlagda källor</div>
-          <div class="kpi-val" id="kpiTotal">59</div>
-          <div class="kpi-sub">21 reg · 10 stat · 13 stift · 15 kom</div>
+          <div class="kpi-val" id="kpiTotal">62</div>
+          <div class="kpi-sub">21 reg · 10 stat · 16 stift · 15 kom</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Öppet just nu</div>
-          <div class="kpi-val" style="color: var(--open-fg);" id="kpiOpen">5</div>
+          <div class="kpi-val" style="color: var(--open-fg);" id="kpiOpen">6</div>
           <div class="kpi-sub">Deadlines nov 2026 – feb 2027</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Kommande vinter/vår 2027</div>
-          <div class="kpi-val" style="color: var(--up-fg);" id="kpiUpcoming">23</div>
+          <div class="kpi-val" style="color: var(--up-fg);" id="kpiUpcoming">26</div>
           <div class="kpi-sub">Planera ansökningar jan–jun</div>
         </div>
         <div class="kpi">
@@ -380,13 +488,13 @@
       <nav class="tabs" role="tablist" aria-label="Kategorier">
         <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Översikt &amp; Årshjul</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="regioner">Regioner (21)</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="statsbidrag">Statsbidrag (10)</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="stiftelser">Stiftelser &amp; Fonder (13)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="statsbidrag">Statsbidrag &amp; Arvsfonden (10)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="stiftelser">Stiftelser &amp; Fonder (16)</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="kommuner">Kommuner &amp; IOP (15)</button>
       </nav>
 
       <div class="card filter-bar">
-        <input id="searchInput" type="search" placeholder="Sök på region, stiftelse, kommun, 'skolfrånvaro', 'levnadsvanor', 'IOP'..." />
+        <input id="searchInput" type="search" placeholder="Sök på region, stiftelse (t.ex. 'Arvsfonden', 'Postkodstiftelsen'), kommun, 'skolfrånvaro', 'IOP'..." />
         <div class="filter-right">
           <select id="statusFilter">
             <option value="all">Alla statusar</option>
@@ -428,6 +536,73 @@
     <div id="printContainer" class="print-only"></div>
   </div>
 
+  <div id="draftModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" id="modalGrantMeta">AI-ansökningsassistent</div>
+          <h2 id="modalTitle">Skapa ansökningsutkast för Skolyoga</h2>
+        </div>
+        <button id="btnCloseModal" type="button" class="modal-close" aria-label="Stäng">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalGrantBanner" class="tip-box" style="margin:0;"></div>
+
+        <details open>
+          <summary style="cursor:pointer;font-weight:700;font-size:13px;margin-bottom:8px;">
+            Skolyogas projektprofil (sparas automatiskt i webbläsaren)
+          </summary>
+          <div class="profile-grid">
+            <div class="field">
+              <label for="profOrg">Organisation</label>
+              <input id="profOrg" type="text" placeholder="Skolyoga (ideell förening)" />
+            </div>
+            <div class="field">
+              <label for="profOrgNr">Org.nr &amp; säte</label>
+              <input id="profOrgNr" type="text" placeholder="t.ex. 802XXX-XXXX, nationell / kommun" />
+            </div>
+            <div class="field">
+              <label for="profTitle">Projektnamn / Idé</label>
+              <input id="profTitle" type="text" placeholder="t.ex. Trygg &amp; Fokuserad i skolan" />
+            </div>
+            <div class="field">
+              <label for="profAmount">Sökt belopp &amp; tidsperiod</label>
+              <input id="profAmount" type="text" placeholder="t.ex. 250 000 kr under 12 månader" />
+            </div>
+            <div class="field">
+              <label for="profTarget">Målgrupp &amp; geografi</label>
+              <input id="profTarget" type="text" placeholder="t.ex. Elever åk 4–9 &amp; skolpersonal i [län/kommun]" />
+            </div>
+            <div class="field">
+              <label for="profPartners">Samarbetspartners (skolor/kommun)</label>
+              <input id="profPartners" type="text" placeholder="t.ex. 3 grundskolor, elevhälsan" />
+            </div>
+            <div class="field full">
+              <label for="profSummary">Kort beskrivning av er metod &amp; tidigare resultat</label>
+              <textarea id="profSummary" rows="2" placeholder="t.ex. Skolyoga arbetar med rörelse, andning och återhämtning i skolmiljö samt personalutbildning (tidigare bl.a. Hemmayoga med stöd från Folkhälsomyndigheten)."></textarea>
+            </div>
+          </div>
+        </details>
+
+        <div class="draft-tabs">
+          <button id="tabAiPrompt" type="button" class="tab-btn" aria-selected="true">1. Färdig AI-prompt (ge till agent)</button>
+          <button id="tabDirectDraft" type="button" class="tab-btn" aria-selected="false">2. Ansökningsstomme (redigerbart utkast)</button>
+        </div>
+
+        <textarea id="draftOutput" class="draft-area" spellcheck="false"></textarea>
+
+        <div class="modal-actions">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="btnCopyDraft" type="button" class="btn btn-primary">Kopiera text</button>
+            <button id="btnDownloadDraft" type="button" class="btn">Ladda ner utkast (.md)</button>
+            <button id="btnDownloadProfile" type="button" class="btn">Ladda ner skolyoga-profil.md</button>
+          </div>
+          <a id="modalGrantLink" class="ext-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Öppna utlysning →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DATA = {
       regioner: [
@@ -455,7 +630,7 @@
       ],
       statsbidrag: [
         { name: "Folkhälsomyndigheten", path: "Direkt (Skolyoga söker)", grant: "Verksamhets- & projektbidrag psykisk hälsa och suicidprevention", budget: "~150 Mkr/år totalt till ideella organisationer", period: "2027 stängde 8 sep 2026; nästa hösten 2027 (för 2028)", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Skolyoga har redan finansiering härifrån (Hemmayoga). Starkast nationella pott för psykisk hälsa & prevention.", url: "https://www.folkhalsomyndigheten.se/om-folkhalsomyndigheten/statsbidrag/statsbidrag-att-soka/" },
-        { name: "Allmänna arvsfonden", path: "Direkt (Skolyoga söker)", grant: "Projektstöd (Barn & unga) samt Effektstöd", budget: "Stora fleråriga projekt (upp till 3 år, 80–100 % täckning)", period: "Löpande ansökan året runt (beslut löpande bl.a. dec/vår)", status: "rolling", statusLabel: "Löpande", notes: "Kräver nyskapande verksamhet/metodutveckling med barn/unga delaktiga, eller effektstöd för spridning av tidigare projekt.", url: "https://www.arvsfonden.se/ansoka" },
+        { name: "Allmänna arvsfonden", path: "Direkt (Skolyoga söker)", grant: "Projektstöd (Barn & unga) samt Effektstöd", budget: "Stora fleråriga projekt (upp till 3 år, 80–100 % täckning)", period: "Löpande ansökan året runt (beslut löpande bl.a. dec/vår)", status: "rolling", statusLabel: "Löpande", notes: "Kräver nyskapande verksamhet/metodutveckling med barn/unga delaktiga (Utvecklande, Delaktighet, Överlevnad), eller Effektstöd för spridning.", url: "https://www.arvsfonden.se/ansoka" },
         { name: "MUCF", path: "Direkt (Skolyoga söker)", grant: "Projektbidrag (bl.a. Stödja ungas organisering & Ungas etablering)", budget: "30 Mkr (etablering 2026) + övriga projektpottar", period: "Öppnar i januari 2027 (2026 var 7 jan–18 feb)", status: "upcoming", statusLabel: "Kommande jan 2027", notes: "MUCF stärker samordningen kring barns & ungas psykiska hälsa 2026–2027. Bevaka öppningen direkt i januari!", url: "https://www.mucf.se/bidrag" },
         { name: "MUCF", path: "Direkt (Skolyoga söker)", grant: "Organisationsbidrag för barn- och ungdomsorganisationer", budget: ">220 Mkr/år totalt (105 organisationer 2026)", period: "Öppnar juni–1 sep årligen (för nästkommande år)", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Höga medlemskrav: demokratisk medlemsorg. med minst 60 % medlemmar 6–25 år och regional spridning.", url: "https://www.mucf.se/bidrag/statsbidrag/organisationsbidrag/barn-och-ungdomsorganisationer" },
         { name: "Socialstyrelsen", path: "Direkt (Skolyoga söker)", grant: "Motverka ofrivillig ensamhet & Informatörsverksamhet psykisk ohälsa", budget: "Flera tiotals Mkr/år (MOE ~48,5 Mkr+ i tidigare utlysningar)", period: "2027 stängde hösten 2026; bevaka kalendern 2027", status: "closed", statusLabel: "Stängt (nästa 2027)", notes: "Kräver minst 2 års verksamhet. Informatörsbidraget gäller utbildningar/möten om psykisk ohälsa.", url: "https://statsbidrag.socialstyrelsen.se/organisationer/" },
@@ -468,11 +643,14 @@
       stiftelser: [
         { name: "Familjen Erling-Perssons Stiftelse", grant: "Barns och ungdomars utveckling", budget: "Större långsiktiga anslag (ofta miljonbelopp)", period: "ÖPPET NU: 9 nov–18 dec 2026 (2 omgångar/år)", status: "open", statusLabel: "Öppet nu (18 dec)", notes: "Riktar sig till etablerade organisationer med mätbar, varaktig förändring för utsatta barn och unga.", url: "https://familjenerlingperssonsstiftelse.se/" },
         { name: "Skandias stiftelse Idéer för livet", grant: "Projektstöd för barns & ungas hälsa och trygghet", budget: "Behovsprövat stipendium (material, utbildning, metoder)", period: "ÖPPET – nästa deadline 15 januari 2027 (4 ggr/år)", status: "open", statusLabel: "Öppet nu (15 jan)", notes: "Stöder t.ex. Dans för hälsa och Mind. Finansierar utbildningsmaterial och ledarutbildning (ej fasta löner/hyra).", url: "https://www.ideerforlivet.se/om-projekt/ansok-om-stod/" },
-        { name: "Svenska Postkodlotteriets Stiftelse", grant: "Starkare Tillsammans / Grannskapsinitiativet / Sverige & världen", budget: "20 000–60 000 kr (Grannskap); större belopp i utlysningar", period: "Starkare Tillsammans: 15 jan 2027; Grannskapsinitiativet: Löpande", status: "open", statusLabel: "Öppet nu (15 jan)", notes: "Obs: Grannskapsinitiativet kräver öppna gratisaktiviteter för allmänheten i grannskapet (ej slutna skolklasser).", url: "https://postkodlotterietsstiftelse.se/vara-stod/utlysningar/" },
+        { name: "Svenska Postkodlotteriets Stiftelse (Postkodstiftelsen)", grant: "Starkare Tillsammans / Sverige & övriga världen / Grannskapsinitiativet", budget: "20 000–60 000 kr (Grannskap); större projektanslag i utlysningar", period: "Starkare Tillsammans: t.o.m. 15 jan 2027; Grannskap/Sverige: Löpande", status: "open", statusLabel: "Öppet nu (15 jan)", notes: "Starkare Tillsammans (demokratisk handlingskraft) öppen till 15 jan. Grannskap kräver öppna gratisaktiviteter för allmänheten.", url: "https://postkodlotterietsstiftelse.se/vara-stod/utlysningar/" },
+        { name: "Stiftelsen Solstickan", grant: "Projektstöd för utsatta/sjuka barn & ungdomar", budget: "Upp till 75 000 kr (projektstöd); upp till 30 000 kr (läger/träffar)", period: "ÖPPET NU: 12 november 2026 – 28 februari 2027", status: "open", statusLabel: "Öppet nu (28 feb)", notes: "Stödjer föreningar för barn med särskilda behov/sjukdom/utsatthet. Ej verksamhet som redan finansieras av stat/kommun/region.", url: "https://www.stiftelsensolstickan.se/projektstod" },
         { name: "Stiftelsen Clas Groschinskys Minnesfond", grant: "Stöd till social verksamhet för barn", budget: "Max 100 000 kr/år i upp till 3 år", period: "Kommande – sista ansökningsdag 31 januari 2027", status: "upcoming", statusLabel: "Kommande (31 jan)", notes: "Klockren träff: barns välbefinnande, psykiska ohälsa och socialt arbete i hem, förskola och skola.", url: "https://www.groschinsky.org/" },
         { name: "Prins Gustaf Adolfs & prinsessan Sibyllas minnesfond", grant: "Projekt för barn och ungdomar", budget: "Projektbidrag (avgörande medfinansiering)", period: "Kommande – öppnar 1 jan–28 feb 2027", status: "upcoming", statusLabel: "Kommande (jan–feb)", notes: "Ideella org. (politiskt obundna) för barns & ungas fysiska och psykiska välbefinnande, idrott/hälsa & lärande.", url: "https://app.bidragsportalen.se/bidrag/bidrag-till-projekt-som-foreningar-organisationer-eller-andra-sammanslutningar-genomfor-for-barn-och-ungdomar-2026" },
         { name: "Kronprinsessparets Stiftelse", grant: "Organisations- och projektstöd barn & unga", budget: "Större projekt- och skalningsstöd", period: "Återkommande utlysningar (beslut bl.a. höst/vår)", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Exakt ändamål: främja god hälsa och motverka utanförskap bland barn/unga i Sverige (stöder bl.a. skolinitiativ som Edly).", url: "https://www.kronprinsessparetsstiftelse.se/" },
         { name: "Tim Bergling Foundation", grant: "Partnerskap & projekt mot ungas psykiska ohälsa", budget: "Fleråriga strategiska anslag", period: "Löpande dialog / riktade samarbeten", status: "rolling", statusLabel: "Löpande dialog", notes: "Fokuserar specifikt på psykisk hälsa och suicidprevention bland barn och unga, inkl. skola och mötesplatser.", url: "https://www.timberglingfoundation.org/" },
+        { name: "Kavlifonden", grant: "Nytänkande projekt inom psykisk hälsa för barn och unga", budget: "Större fleråriga projektanslag (Sverige/Norge/UK)", period: "Löpande fram till 2030 (primärt uppsökande verksamhet)", status: "rolling", statusLabel: "Löpande / Uppsökande", notes: "Prioriterar barns & ungas psykiska hälsa till 2030. Obs: tar inte emot kalla spontanansökningar utan väljer via kartläggning/dialog.", url: "https://kavlifondet.no/sv/vad-vi-stoedjer" },
+        { name: "Sten A Olssons Stiftelse (Stenastiftelsen)", grant: "Forsknings- & utvecklingsanslag: Barns & ungas psykiska hälsa", budget: "Stora anslag (upp till 20 Mkr/projekt) i samverkan med akademi", period: "Riktade utlysningar (bl.a. hösten/vintern för forskningsprojekt)", status: "upcoming", statusLabel: "Kommande 2027", notes: "Särskild satsning på barns och ungas psykiska hälsa & livsvillkor, främst i Göteborg/Västsverige i samarbete med lärosäte.", url: "https://stenastiftelsen.se/vara-bidrag/forskningsbidrag/" },
         { name: "Radiohjälpen", grant: "Kronprinsessan Victorias fond & Idrott mot psykisk ohälsa", budget: "Minst 70 000 kr (1–2-åriga projekt)", period: "Årlig utlysning (vår/sommar för nästkommande år)", status: "upcoming", statusLabel: "Kommande våren 2027", notes: "Målgrupp barn/unga upp till 25 år med funktionsnedsättning inkl. psykisk ohälsa. Kräver medfinansiering.", url: "https://www.radiohjalpen.se/sok-medel/nationellt" },
         { name: "Jerringfonden", grant: "Aktivitetsbidrag barn/unga med särskilda behov + Fortbildning", budget: "Max 30 000 kr (aktivitetsbidrag)", period: "Öppnar 1 sep–20 okt 2027", status: "closed", statusLabel: "Stängt (nästa sep)", notes: "Kan sökas av både föreningar och skolor för barn/unga med särskilda behov eller social utsatthet.", url: "https://jerringfonden.se/" },
         { name: "Gålöstiftelsen", grant: "Organisations- och projektstöd barn & unga", budget: "Projekt- och organisationsbidrag", period: "Årliga omgångar via ansökningsportalen", status: "upcoming", statusLabel: "Kommande 2027", notes: "Geografiskt krav: barn och unga i Storstockholm.", url: "https://portal.galostiftelsen.se/" },
@@ -513,7 +691,8 @@
         desc: "Högkonjunktur för barn- och hälsostiftelser, MUCF och VGR:s sociala ekonomi.",
         items: [
           { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Skandias stiftelse Idéer för livet") },
-          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Svenska Postkodlotteriets Stiftelse") },
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name.includes("Postkodstiftelsen")) },
+          { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Stiftelsen Solstickan") },
           { cat: "Stiftelse", ...DATA.stiftelser.find(x => x.name === "Stiftelsen Clas Groschinskys Minnesfond") },
           { cat: "Statsbidrag", ...DATA.statsbidrag.find(x => x.name === "MUCF" && x.grant.includes("Projektbidrag")) },
           { cat: "Region", ...DATA.regioner.find(x => x.name === "Västra Götalandsregionen (VGR)") },
@@ -569,7 +748,14 @@
       return hay.includes(query);
     }
 
-    function renderTable(rows, showPath = false) {
+    const ITEM_REGISTRY = [];
+    function regItem(category, item) {
+      const idx = ITEM_REGISTRY.length;
+      ITEM_REGISTRY.push({ category, ...item });
+      return idx;
+    }
+
+    function renderTable(rows, category, showPath = false) {
       if (!rows.length) {
         return `<div class="card empty-state">Inga träffar matchade din sökning eller ditt filter.</div>`;
       }
@@ -586,22 +772,30 @@
                   <th>Ansökningsperiod</th>
                   <th>Status</th>
                   <th>Krav &amp; tips för Skolyoga</th>
-                  <th>Länk</th>
+                  <th>Åtgärd</th>
                 </tr>
               </thead>
               <tbody>
-                ${rows.map(r => `
-                  <tr>
-                    <td style="font-weight:700;min-width:140px;">${esc(r.name)}</td>
-                    ${showPath ? `<td style="color:var(--muted);white-space:nowrap;">${esc(r.path)}</td>` : ''}
-                    <td style="min-width:180px;">${esc(r.grant)}</td>
-                    <td style="min-width:150px;font-weight:600;">${esc(r.budget)}</td>
-                    <td style="min-width:170px;color:var(--muted);">${esc(r.period)}</td>
-                    <td><span class="status-pill ${statusClass[r.status] || 'status-closed'}">${esc(r.statusLabel)}</span></td>
-                    <td style="min-width:220px;color:var(--muted);">${esc(r.notes)}</td>
-                    <td><a class="ext-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Öppna →</a></td>
-                  </tr>
-                `).join("")}
+                ${rows.map(r => {
+                  const idx = regItem(category, r);
+                  return `
+                    <tr>
+                      <td style="font-weight:700;min-width:140px;">${esc(r.name)}</td>
+                      ${showPath ? `<td style="color:var(--muted);white-space:nowrap;">${esc(r.path)}</td>` : ''}
+                      <td style="min-width:180px;">${esc(r.grant)}</td>
+                      <td style="min-width:150px;font-weight:600;">${esc(r.budget)}</td>
+                      <td style="min-width:170px;color:var(--muted);">${esc(r.period)}</td>
+                      <td><span class="status-pill ${statusClass[r.status] || 'status-closed'}">${esc(r.statusLabel)}</span></td>
+                      <td style="min-width:220px;color:var(--muted);">${esc(r.notes)}</td>
+                      <td style="white-space:nowrap;">
+                        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;">
+                          <a class="ext-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Öppna →</a>
+                          <button type="button" class="btn btn-sm btn-accent" data-draft-idx="${idx}">Skriv utkast ✦</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
               </tbody>
             </table>
           </div>
@@ -622,26 +816,30 @@
               <p class="bucket-desc">${esc(bucket.desc)}</p>
             </div>
             <div class="bucket-grid">
-              ${filtered.map(item => `
-                <article class="item-card">
-                  <div>
-                    <div class="item-head">
-                      <div>
-                        <span class="item-cat">${esc(item.cat)} · </span>
-                        <span class="item-name">${esc(item.name)}</span>
+              ${filtered.map(item => {
+                const idx = regItem(item.cat || "Utlysning", item);
+                return `
+                  <article class="item-card">
+                    <div>
+                      <div class="item-head">
+                        <div>
+                          <span class="item-cat">${esc(item.cat)} · </span>
+                          <span class="item-name">${esc(item.name)}</span>
+                        </div>
+                        <span class="status-pill ${statusClass[item.status]}">${esc(item.statusLabel)}</span>
                       </div>
-                      <span class="status-pill ${statusClass[item.status]}">${esc(item.statusLabel)}</span>
+                      <div class="item-grant">${esc(item.grant)}</div>
+                      <div class="item-meta"><strong>Budget:</strong> ${esc(item.budget)}</div>
+                      <div class="item-meta"><strong>Period:</strong> ${esc(item.period)}</div>
+                      <div class="item-meta" style="margin-top:6px;">${esc(item.notes)}</div>
                     </div>
-                    <div class="item-grant">${esc(item.grant)}</div>
-                    <div class="item-meta"><strong>Budget:</strong> ${esc(item.budget)}</div>
-                    <div class="item-meta"><strong>Period:</strong> ${esc(item.period)}</div>
-                    <div class="item-meta" style="margin-top:6px;">${esc(item.notes)}</div>
-                  </div>
-                  <div class="item-foot">
-                    <a class="ext-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Gå till utlysning →</a>
-                  </div>
-                </article>
-              `).join("")}
+                    <div class="item-foot" style="justify-content:space-between;align-items:center;gap:8px;">
+                      <button type="button" class="btn btn-sm btn-accent" data-draft-idx="${idx}">Skriv utkast ✦</button>
+                      <a class="ext-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Gå till utlysning →</a>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
             </div>
           </section>
         `;
@@ -652,6 +850,7 @@
     }
 
     function render() {
+      ITEM_REGISTRY.length = 0;
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const st = document.getElementById("statusFilter").value;
       const container = document.getElementById("appContent");
@@ -666,21 +865,49 @@
       document.getElementById("countBadge").textContent = `Visar ${filtered.length} av ${list.length}`;
 
       let intro = "";
-      if (activeTab === "kommuner") {
+      if (activeTab === "stiftelser") {
+        intro = `
+          <div class="card info-banner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <strong>Letar du efter Allmänna arvsfonden?</strong>
+              Arvsfonden (löpande ansökan året runt, upp till 3-åriga projekt- och effektstöd) är en statlig fond och ligger under fliken <em>Statsbidrag &amp; Arvsfonden</em>. <strong>Postkodstiftelsen</strong>, <strong>Solstickan</strong> och <strong>Kavlifonden</strong> hittar du direkt i tabellen nedan.
+            </div>
+            <button id="btnJumpArvsfonden" type="button" class="btn btn-sm btn-accent">Visa Allmänna arvsfonden →</button>
+          </div>
+        `;
+      } else if (activeTab === "kommuner") {
         intro = `
           <div class="card info-banner">
             <strong>Så angriper ni Sveriges 290 kommuner:</strong>
-            Nedan listas 15 av landets största och mest aktiva kommuner för föreningsstöd &amp; <strong>IOP (Idéburet offentligt partnerskap)</strong>. För övriga kommuner gäller samma tre spår: (1) lokala förenings-/projektbidrag via kultur-, fritids- eller socialnämnd, (2) fleråriga IOP-avtal kring ungas psykiska hälsa/skolnärvaro, samt (3) direkt dialog med skolchef/elevhälsa kring riktade statsbidrag (se fliken <em>Statsbidrag</em>).
+            Nedan listas 15 av landets största och mest aktiva kommuner för föreningsstöd &amp; <strong>IOP (Idéburet offentligt partnerskap)</strong>. För övriga kommuner gäller samma tre spår: (1) lokala förenings-/projektbidrag via kultur-, fritids- eller socialnämnd, (2) fleråriga IOP-avtal kring ungas psykiska hälsa/skolnärvaro, samt (3) direkt dialog med skolchef/elevhälsa kring riktade statsbidrag (se fliken <em>Statsbidrag &amp; Arvsfonden</em>).
           </div>
         `;
       }
-      container.innerHTML = intro + renderTable(filtered, activeTab === "statsbidrag");
+
+      const catLabels = {
+        regioner: "Region",
+        statsbidrag: "Statsbidrag / Statlig fond",
+        stiftelser: "Stiftelse / Fond",
+        kommuner: "Kommun / IOP"
+      };
+      container.innerHTML = intro + renderTable(filtered, catLabels[activeTab] || activeTab, activeTab === "statsbidrag");
+
+      const jumpBtn = document.getElementById("btnJumpArvsfonden");
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", () => {
+          activeTab = "statsbidrag";
+          document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === "statsbidrag" ? "true" : "false"));
+          document.getElementById("searchInput").value = "arvsfonden";
+          document.getElementById("statusFilter").value = "all";
+          render();
+        });
+      }
     }
 
     function buildPrintView() {
       const sections = [
         { title: "1. Samtliga 21 regioner (2026–2027)", rows: DATA.regioner, showPath: false },
-        { title: "2. Statsbidrag – direkta & indirekta via skola/kommun", rows: DATA.statsbidrag, showPath: true },
+        { title: "2. Statsbidrag & statliga fonder – direkta & indirekta", rows: DATA.statsbidrag, showPath: true },
         { title: "3. Större stiftelser & fonder", rows: DATA.stiftelser, showPath: false },
         { title: "4. Strategiska kommuner & IOP (15 exempel)", rows: DATA.kommuner, showPath: false }
       ];
@@ -741,16 +968,17 @@
       const txt = [
         "Hej!",
         "",
-        "Här är en samlad översikt över aktuella finansieringsmöjligheter för Skolyoga (uppdaterad nov 2026) – totalt 59 källor över samtliga 21 regioner, statsbidrag, större stiftelser och 15 kommuner.",
+        "Här är en samlad översikt över aktuella finansieringsmöjligheter för Skolyoga (uppdaterad 30 nov 2026) – totalt 62 källor över samtliga 21 regioner, statsbidrag (inkl. Arvsfonden), större stiftelser (inkl. Postkodstiftelsen, Solstickan, Kavlifonden) och 15 kommuner.",
         pageUrl,
         "AKUTA & NÄRMASTE DEADLINES (NOV 2026 – FEB 2027):",
         "• 30 nov 2026 – Region Skåne (HSN föreningsbidrag, 3,6 Mkr-ram): https://vardgivare.skane.se/uppdrag-avtal/bidrag-ideella-sektorn/",
         "• 18 dec 2026 – Familjen Erling-Perssons Stiftelse (Barns & ungas utveckling): https://familjenerlingperssonsstiftelse.se/",
         "• 15 jan 2027 – Skandia Idéer för livet (projektstöd barn & ungas hälsa/trygghet): https://www.ideerforlivet.se/om-projekt/ansok-om-stod/",
-        "• 15 jan 2027 – Postkodlotteriets Stiftelse (Starkare Tillsammans + löpande Grannskapsinitiativet): https://postkodlotterietsstiftelse.se/vara-stod/utlysningar/",
+        "• 15 jan 2027 – Postkodstiftelsen (Starkare Tillsammans + löpande Grannskap/Sverige): https://postkodlotterietsstiftelse.se/vara-stod/utlysningar/",
         "• 31 jan 2027 – Clas Groschinskys Minnesfond (max 100 000 kr/år i upp till 3 år – hem, förskola, skola): https://www.groschinsky.org/",
         "• Jan–feb 2027 – MUCF projektbidrag (öppnar i januari): https://www.mucf.se/bidrag",
         "• 15 feb 2027 – Västra Götalandsregionen (Projektstöd social ekonomi, 20 000–200 000 kr): https://www.vgregion.se/kultur/kulturstod/kulturstod/projektstod-social-ekonomi/",
+        "• 28 feb 2027 – Stiftelsen Solstickan (upp till 75 000 kr för barn med särskilda behov): https://www.stiftelsensolstickan.se/projektstod",
         "• 28 feb 2027 – Prins Gustaf Adolfs & prinsessan Sibyllas minnesfond (öppnar 1 jan): https://app.bidragsportalen.se/bidrag/bidrag-till-projekt-som-foreningar-organisationer-eller-andra-sammanslutningar-genomfor-for-barn-och-ungdomar-2026",
         "",
         "STÖRRE VÅRFÖNSTER & LÖPANDE:",
@@ -770,16 +998,285 @@
       });
     }
 
+    // --- AI-Ansökningsassistent ---
+    const PROFILE_KEY = "skolyoga_profile_v1";
+    const DEFAULT_PROFILE = {
+      org: "Skolyoga (ideell organisation)",
+      orgNr: "",
+      title: "Trygg & Fokuserad – hälsofrämjande rörelse, andning och återhämtning för barn & unga i skolan",
+      amount: "250 000 kr under 12 månader",
+      target: "Elever i grundskolan (åk 4–9) samt skolpersonal och elevhälsa",
+      partners: "Lokala grundskolor och elevhälsoteam",
+      summary: "Skolyoga är en ideell organisation som arbetar förebyggande och hälsofrämjande med rörelse, andning, stresshantering och återhämtning i skolmiljö samt fortbildning av skolpersonal (har tidigare bl.a. beviljats medel från Folkhälsomyndigheten för Hemmayoga)."
+    };
+
+    let currentDraftItem = null;
+    let draftMode = "prompt";
+
+    function loadProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+        return { ...DEFAULT_PROFILE, ...(saved || {}) };
+      } catch {
+        return { ...DEFAULT_PROFILE };
+      }
+    }
+
+    function readProfileInputs() {
+      return {
+        org: document.getElementById("profOrg").value.trim() || DEFAULT_PROFILE.org,
+        orgNr: document.getElementById("profOrgNr").value.trim() || "[Fyll i org.nr och säte]",
+        title: document.getElementById("profTitle").value.trim() || DEFAULT_PROFILE.title,
+        amount: document.getElementById("profAmount").value.trim() || DEFAULT_PROFILE.amount,
+        target: document.getElementById("profTarget").value.trim() || DEFAULT_PROFILE.target,
+        partners: document.getElementById("profPartners").value.trim() || DEFAULT_PROFILE.partners,
+        summary: document.getElementById("profSummary").value.trim() || DEFAULT_PROFILE.summary
+      };
+    }
+
+    function saveProfileInputs() {
+      const p = {
+        org: document.getElementById("profOrg").value,
+        orgNr: document.getElementById("profOrgNr").value,
+        title: document.getElementById("profTitle").value,
+        amount: document.getElementById("profAmount").value,
+        target: document.getElementById("profTarget").value,
+        partners: document.getElementById("profPartners").value,
+        summary: document.getElementById("profSummary").value
+      };
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch {}
+    }
+
+    function getFunderStrategyHint(item) {
+      if (!item) return "Anpassa ansökan till utlysningens exakta mål, målgrupp och budgetregler.";
+      const n = (item.name || "").toLowerCase();
+      const c = (item.category || "").toLowerCase();
+      if (n.includes("arvsfonden")) {
+        return "KRITISKT FÖR ALLMÄNNA ARVSFONDEN: Hela ansökan måste bygga på fondens 3 obligatoriska kriterier: (1) UTVECKLANDE (ny metod/målgrupp/arbetssätt skilt från ordinarie drift), (2) DELAKTIGHET (hur barn & unga aktivt medverkat i att ta fram idén, styrgrupp/referensgrupp och genomförande), och (3) ÖVERLEVNAD (konkret plan & finansiering efter 1–3 projektår, t.ex. kommunalt övertagande/IOP).";
+      }
+      if (n.includes("postkod")) {
+        return "KRITISKT FÖR POSTKODSTIFTELSEN: Kontrollera vilket spår som passar bäst: (a) 'Starkare Tillsammans' (deadline 15 jan 2027, fokus på demokratisk handlingskraft och ungas delaktighet), (b) 'Sverige & övriga världen' (större projekt med tydlig effektlogik), eller (c) 'Grannskapsinitiativet' (20–60 tkr, måste vara öppet & kostnadsfritt för allmänheten i närområdet – ej stängda skolklasser).";
+      }
+      if (n.includes("solstickan")) {
+        return "KRITISKT FÖR STIFTELSEN SOLSTICKAN: Betona målgruppen barn/unga med särskilda behov, kronisk ohälsa eller social utsatthet i Sverige, och visa tydligt att projektet INTE redan finansieras av stat, kommun eller region.";
+      }
+      if (n.includes("kavli")) {
+        return "KRITISKT FÖR KAVLIFONDEN: De behandlar inte vanliga kalla spontanansökningar utan väljer projekt via uppsökande arbete/dialog. Skriv i första hand en kort, slagkraftig konceptpitch (1–2 sidor) med fokus på kunskapsluckor kring barns & ungas psykiska hälsa.";
+      }
+      if (c.includes("region")) {
+        return "KRITISKT FÖR REGIONER: Regioner får inte finansiera kommunernas ordinarie kärnuppdrag i skolan. Formulera projektet kring HÄLSOFRÄMJANDE SKYDDSFAKTORER, GODA LEVNADSVANOR (sömn, stressreglering, fysisk rörelse), JÄMLIK HÄLSA och MINSKAD PSYKISK OHÄLSA bland unga i länet.";
+      }
+      if (c.includes("kommun") || (item.grant || "").toLowerCase().includes("iop")) {
+        return "KRITISKT FÖR KOMMUNER & IOP: Betona förebyggande effekt på skolnärvaro, studiero och trygghet, hur ni kompletterar (inte ersätter) elevhälsan, samt hur ett Idéburet offentligt partnerskap (IOP) med utbildnings-/socialförvaltning ger långsiktig samverkan.";
+      }
+      if ((item.path || "").toLowerCase().includes("indirekt")) {
+        return "KRITISKT FÖR INDIREKTA STATSBIDRAG: Här är det skolan/kommunen som söker statsbidraget. Skriv ett sälj-/partnerunderlag till rektor, skolchef eller elevhälsochef som visar hur Skolyogas insats/personalutbildning passar rakt in i statsbidragets villkor.";
+      }
+      return "KRITISKT FÖR STIFTELSER: Visa mätbar samhällsnytta för barn & unga, tydliga avgränsade kostnader (t.ex. metodutveckling, material, ledarutbildning) och trovärdig utvärdering.";
+    }
+
+    function buildAiPrompt(item, p) {
+      const hasItem = Boolean(item);
+      const header = hasItem
+        ? [
+            `Agera erfaren svensk bidragsrådgivare och skriv ett komplett, ansökningsklart utkast för att söka finansiering till Skolyoga hos **${item.name}**.`,
+            "",
+            "## 1. MÅLUTLYSNING",
+            `- **Finansiär:** ${item.name} (${item.category || "Finansiär"})`,
+            `- **Bidrag / Program:** ${item.grant}`,
+            `- **Budget / Ram:** ${item.budget}`,
+            `- **Ansökningsperiod / Deadline:** ${item.period}`,
+            `- **Särskilda noteringar:** ${item.notes}`,
+            `- **Länk (läs denna sida först om du har webbsökning/surfverktyg):** ${item.url}`
+          ]
+        : [
+            "Agera erfaren svensk bidragsrådgivare och skriv ett komplett basutkast till projektansökan för Skolyoga (som sedan kan anpassas till valfri stiftelse, region, kommun eller Arvsfonden)."
+          ];
+
+      return [
+        ...header,
+        "",
+        "## 2. STRATEGISKT FOKUS",
+        getFunderStrategyHint(item),
+        "",
+        "## 3. ORGANISATIONS- & PROJEKTFAKTA (SKOLYOGA)",
+        `- **Organisation:** ${p.org}`,
+        `- **Org.nr & säte:** ${p.orgNr}`,
+        `- **Projektnamn / Idé:** ${p.title}`,
+        `- **Sökt belopp & tidsplan:** ${p.amount}`,
+        `- **Målgrupp & geografi:** ${p.target}`,
+        `- **Samarbetspartners:** ${p.partners}`,
+        `- **Metod & erfarenhet:** ${p.summary}`,
+        "",
+        "## 4. LEVERANSKRAV (SKRIV PÅ SVENSKA)",
+        "1. Om du kan läsa länken ovan: hämta de exakta ansökningsfrågorna, teckenbegränsningarna och bedömningskriterierna från finansiärens sida och följ deras rubriker punkt för punkt.",
+        "2. Skriv färdiga textutkast för: **Sammanfattning (max 150 ord)**, **Bakgrund & behov**, **Syfte & 3–4 SMART-mål**, **Genomförande & aktiviteter (tidsplan)**, **Målgruppens delaktighet**, **Uppföljning & utvärdering**, samt **Överlevnad/fortsatt drift efter projektslut**.",
+        "3. Ta fram en **realistisk projektbudget i tabellform** (personalkostnader/projektledning, utbildning/workshops, material, utvärdering, administration) anpassad till utlysningens beloppsram och ev. medfinansieringskrav.",
+        "4. Lista exakt vilka **bilagor & beslut** Skolyoga behöver ta fram inför inskick (t.ex. stadgar, senaste årsredovisning, styrelseprotokoll, samverkansintyg från skolor) samt markera tydligt med `[Fyll i]` om någon siffra behöver bekräftas."
+      ].join("\n");
+    }
+
+    function buildDirectDraft(item, p) {
+      const targetName = item ? `${item.name} – ${item.grant}` : "Generell projektansökan (anpassas till finansiär)";
+      const targetUrl = item ? item.url : "";
+      const isIndirect = item && (item.path || "").toLowerCase().includes("indirekt");
+
+      if (isIndirect) {
+        return [
+          `# Partnerskapsunderlag till skola / kommun (${targetName})`,
+          targetUrl ? `Källa: ${targetUrl}` : "",
+          "",
+          `Hej [Rektor / Skolchef / Elevhälsochef],`,
+          "",
+          `Ni har möjlighet att använda medel från **${item.name} (${item.grant})** (${item.budget}) för att stärka elevernas välmående, trygghet och studiero.`,
+          "",
+          `## Förslag till samverkan: ${p.title}`,
+          `- **Utförare:** ${p.org} (${p.orgNr})`,
+          `- **Målgrupp:** ${p.target}`,
+          `- **Upplägg & omfattning:** ${p.amount}`,
+          `- **Vad vi erbjuder:** ${p.summary}`,
+          "",
+          "## Koppling till statsbidragets syfte",
+          `${item.notes}`,
+          "1. Kompetensutveckling för lärare, fritidspersonal och elevhälsa i konkreta verktyg för återhämtning, stressreglering och rörelsepauser i klassrummet.",
+          "2. Strukturerade insatser som stärker elevers skyddsfaktorer, studiero och skolnärvaro utan att belasta ordinarie lärartid.",
+          "",
+          "Hör gärna av er så skickar vi en skräddarsydd offert och projektbeskrivning som ni enkelt kan bifoga er rekvisition/ansökan."
+        ].filter(Boolean).join("\n");
+      }
+
+      return [
+        `# Ansökningsutkast: ${p.title}`,
+        `**Tilltänkt finansiär:** ${targetName}`,
+        item ? `**Budgetram / Period:** ${item.budget} | ${item.period}` : "",
+        targetUrl ? `**Utlysningens länk:** ${targetUrl}` : "",
+        "",
+        `> **Nyckelstrategi för denna finansiär:** ${getFunderStrategyHint(item)}`,
+        "",
+        "## 1. Sökande organisation",
+        `- **Namn:** ${p.org}`,
+        `- **Organisationsnummer & säte:** ${p.orgNr}`,
+        `- **Erfarenhet:** ${p.summary}`,
+        "",
+        "## 2. Kort sammanfattning av projektet",
+        `Genom projektet *${p.title}* vill ${p.org} tillsammans med ${p.partners} stärka den psykiska och fysiska hälsan bland ${p.target}. Med stöd om ${p.amount} utvecklar och genomför vi strukturerade, forskningsförankrade insatser inom rörelse, andning, stresshantering och återhämtning i vardagen.`,
+        "",
+        "## 3. Behov & Problemformulering",
+        "Stress, sömnsvårigheter, koncentrationsproblem och psykisk ohälsa bland barn och unga ökar, vilket påverkar både välbefinnande, trygghet och skolnärvaro. Skolor och föreningar efterfrågar konkreta, lättillgängliga och hälsofrämjande metoder som når alla barn tidigt – innan ohälsa leder till utanförskap eller långvarig skolfrånvaro.",
+        "",
+        "## 4. Syfte & Mål (SMART)",
+        "- **Övergripande syfte:** Stärka skyddsfaktorer (goda levnadsvanor, stressreglering, trygghet och återhämtning) för målgruppen.",
+        "- **Resultatmål 1:** Genomföra [antal] workshops/elevgrupper och nå minst [antal] barn/unga under projekttiden.",
+        "- **Resultatmål 2:** Fortbilda minst [antal] pedagoger/personal i samverkan med " + p.partners + " så att metoden används veckovis.",
+        "- **Effektmål:** Minst [X] % av deltagande elever och personal uppger förbättrad återhämtning, studiero eller verktyg för stresshantering i för- och eftermätning.",
+        "",
+        "## 5. Metod, Delaktighet & Genomförande",
+        `- **Fas 1 (Månad 1–2):** Förankring med ${p.partners} samt referensgrupp med barn/unga för att forma upplägg och material utifrån deras behov.`,
+        "- **Fas 2 (Månad 3–9):** Genomförande av elevpass, personalutbildning och digitalt/tryckt stödmaterial.",
+        "- **Fas 3 (Månad 10–12):** Utvärdering (enkäter/intervjuer), spridning av lärdomar och överlämning.",
+        "",
+        "## 6. Överlevnad & Långsiktig finansiering",
+        "Genom att utbilda befintlig personal hos samarbetsparters och lämna kvar färdigt metodmaterial fortsätter insatserna att leva vidare i ordinarie verksamhet efter projekttidens slut, med möjlighet till fortsatt skalning via kommunalt IOP eller lokala skolbudgetar.",
+        "",
+        "## 7. Preliminär budget (exempel att justera)",
+        `| Budgetpost | Beskrivning | Belopp (SEK) |`,
+        `|---|---|---|`,
+        `| Projektledning & pedagoger | Planering, elevinsatser, personalutbildning | [Fyll i] |`,
+        `| Metod- & utbildningsmaterial | Digitalt material, guider, ev. mattor/utrustning | [Fyll i] |`,
+        `| Delaktighet & elevsamverkan | Referensgrupper, elevträffar | [Fyll i] |`,
+        `| Uppföljning & utvärdering | Enkäter, analys, slutrapport | [Fyll i] |`,
+        `| Administration & revision | Bokföring, redovisning (enligt schablon) | [Fyll i] |`,
+        `| **Summa sökt belopp** | | **${p.amount}** |`
+      ].filter(Boolean).join("\n");
+    }
+
+    function buildProfileMarkdown(p) {
+      return [
+        "# Skolyoga – Organisations- & Projektprofil för AI-ansökningsagent",
+        "",
+        `- **Organisation:** ${p.org}`,
+        `- **Org.nr & säte:** ${p.orgNr}`,
+        `- **Standardprojektnamn:** ${p.title}`,
+        `- **Typisk omfattning & belopp:** ${p.amount}`,
+        `- **Målgrupp & geografi:** ${p.target}`,
+        `- **Samarbetspartners:** ${p.partners}`,
+        `- **Verksamhet, metod & tidigare meriter:** ${p.summary}`,
+        "",
+        "## Instruktion till AI-agent",
+        "När jag ger dig namnet eller länken på en finansiär från vår finansieringsguide:",
+        "1. Läs finansiärens kriterier och bedömningsgrunder på deras webbplats.",
+        "2. Anpassa profilen ovan exakt efter deras krav (t.ex. hälsofrämjande skyddsfaktorer för regioner; Utvecklande/Delaktighet/Överlevnad för Arvsfonden; eller IOP-samverkan för kommuner).",
+        "3. Leverera komplett utkast med SMART-mål, tidsplan, budgettabell och checklista över bilagor."
+      ].join("\n");
+    }
+
+    function refreshDraftModalOutput() {
+      const profile = readProfileInputs();
+      const text = draftMode === "prompt"
+        ? buildAiPrompt(currentDraftItem, profile)
+        : buildDirectDraft(currentDraftItem, profile);
+      document.getElementById("draftOutput").value = text;
+    }
+
+    function openDraftModal(item) {
+      currentDraftItem = item || null;
+      const p = loadProfile();
+      document.getElementById("profOrg").value = p.org;
+      document.getElementById("profOrgNr").value = p.orgNr;
+      document.getElementById("profTitle").value = p.title;
+      document.getElementById("profAmount").value = p.amount;
+      document.getElementById("profTarget").value = p.target;
+      document.getElementById("profPartners").value = p.partners;
+      document.getElementById("profSummary").value = p.summary;
+
+      const metaEl = document.getElementById("modalGrantMeta");
+      const titleEl = document.getElementById("modalTitle");
+      const bannerEl = document.getElementById("modalGrantBanner");
+      const linkEl = document.getElementById("modalGrantLink");
+
+      if (item) {
+        metaEl.textContent = `${item.category || "Utlysning"} · ${item.statusLabel}`;
+        titleEl.textContent = `${item.name} – ${item.grant}`;
+        bannerEl.innerHTML = `<strong>Strategiskt fokus:</strong> ${esc(getFunderStrategyHint(item))}`;
+        linkEl.href = item.url;
+        linkEl.style.display = "inline-flex";
+      } else {
+        metaEl.textContent = "AI-ansökningsassistent · Skolyoga";
+        titleEl.textContent = "Generell ansökningsprompt & profil för AI-agenter";
+        bannerEl.innerHTML = "Fyll i Skolyogas uppgifter nedan en gång (sparas i webbläsaren). Klicka sedan på <strong>Skriv utkast ✦</strong> vid valfri region, stiftelse, Arvsfonden eller kommun för att få en skräddarsydd AI-prompt eller färdig ansökningsstomme.";
+        linkEl.style.display = "none";
+      }
+
+      refreshDraftModalOutput();
+      document.getElementById("draftModalBackdrop").classList.add("open");
+    }
+
+    function closeDraftModal() {
+      document.getElementById("draftModalBackdrop").classList.remove("open");
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: "text/markdown;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     const allItems = [...DATA.regioner, ...DATA.statsbidrag, ...DATA.stiftelser, ...DATA.kommuner];
     document.getElementById("kpiTotal").textContent = allItems.length;
     document.getElementById("kpiOpen").textContent = allItems.filter(x => x.status === "open").length;
     document.getElementById("kpiUpcoming").textContent = allItems.filter(x => x.status === "upcoming").length;
     document.getElementById("kpiRolling").textContent = allItems.filter(x => x.status === "rolling").length;
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
+    document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
         activeTab = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
         render();
       });
     });
@@ -788,6 +1285,65 @@
     document.getElementById("btnPrint").addEventListener("click", () => window.print());
     document.getElementById("btnCsv").addEventListener("click", exportCsv);
     document.getElementById("btnCopy").addEventListener("click", copyEmailSummary);
+    document.getElementById("btnProfile").addEventListener("click", () => openDraftModal(null));
+
+    document.getElementById("appContent").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-draft-idx]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-draft-idx"));
+      const item = ITEM_REGISTRY[idx];
+      if (item) openDraftModal(item);
+    });
+
+    ["profOrg", "profOrgNr", "profTitle", "profAmount", "profTarget", "profPartners", "profSummary"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        saveProfileInputs();
+        refreshDraftModalOutput();
+      });
+    });
+
+    document.getElementById("tabAiPrompt").addEventListener("click", () => {
+      draftMode = "prompt";
+      document.getElementById("tabAiPrompt").setAttribute("aria-selected", "true");
+      document.getElementById("tabDirectDraft").setAttribute("aria-selected", "false");
+      refreshDraftModalOutput();
+    });
+    document.getElementById("tabDirectDraft").addEventListener("click", () => {
+      draftMode = "draft";
+      document.getElementById("tabAiPrompt").setAttribute("aria-selected", "false");
+      document.getElementById("tabDirectDraft").setAttribute("aria-selected", "true");
+      refreshDraftModalOutput();
+    });
+
+    document.getElementById("btnCopyDraft").addEventListener("click", () => {
+      const txt = document.getElementById("draftOutput").value;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById("btnCopyDraft");
+        const orig = btn.textContent;
+        btn.textContent = "Kopierat!";
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    });
+
+    document.getElementById("btnDownloadDraft").addEventListener("click", () => {
+      const slug = (currentDraftItem ? currentDraftItem.name : "skolyoga_basutkast")
+        .toLowerCase()
+        .replace(/[^a-z0-9åäö]+/gi, "_")
+        .replace(/^_|_$/g, "");
+      downloadTextFile(`${slug}_utkast.md`, document.getElementById("draftOutput").value);
+    });
+
+    document.getElementById("btnDownloadProfile").addEventListener("click", () => {
+      downloadTextFile("skolyoga-profil.md", buildProfileMarkdown(readProfileInputs()));
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", closeDraftModal);
+    document.getElementById("draftModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "draftModalBackdrop") closeDraftModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDraftModal();
+    });
 
     buildPrintView();
     render();
